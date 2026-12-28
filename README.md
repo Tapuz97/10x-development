@@ -18,7 +18,7 @@ These plugins have separate setup instructions and are not yet in the marketplac
 
 | Plugin | Access | What it does |
 | --- | --- | --- |
-| Blender Engineering | Private repository | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
+| [Blender Engineering](https://github.com/Tapuz97/blender-engineering-plugin) | Public | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
 | [MakerWorld Studio](https://github.com/Tapuz97/makerworld-studio) | Public | Prepare print photos, covers, listings and OpenSCAD apps for MakerWorld. Save a draft or publish a verified release on request. |
 | [Marketplace Automation](https://github.com/Tapuz97/marketplace-automation) | Public | Improve product photos, research Israeli asking prices and write Hebrew listings for Facebook Marketplace and Yad2. Publish through Chrome on request. |
 
