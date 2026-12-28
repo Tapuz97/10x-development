@@ -11,7 +11,7 @@
         "repo": "Tapuz97/webdesign-plugin",
         "ref": "main"
       },
-      "description": "Build responsive sites, choreograph scroll sequences and entrance effects, and refine existing screens with Unslop."
+      "description": "Build responsive websites with shadcn components, add scroll animations and refine existing layouts."
     },
     {
       "name": "browser-automation",
@@ -20,7 +20,7 @@
         "repo": "Tapuz97/browser-automation-plugin",
         "ref": "main"
       },
-      "description": "Automate Chrome with the Playwright CLI and MCP server to test user flows, capture screenshots, and diagnose browser errors."
+      "description": "Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors."
     },
     {
       "name": "content-studio",
@@ -29,7 +29,7 @@
         "repo": "Tapuz97/content-studio-plugin",
         "ref": "main"
       },
-      "description": "Create cinematic product videos, thumbnails, animated charts, infographics and transparent overlays. Prepare finished files for a separate publishing workflow."
+      "description": "Create product videos, short clips, animated charts and thumbnails. Export a draft for review or scheduling."
     },
     {
       "name": "social-media-automation",
@@ -38,8 +38,8 @@
         "repo": "Tapuz97/social-media-automation-plugin",
         "ref": "main"
       },
-      "description": "Plan campaigns, review local posts, export a calendar and analyze performance. Optionally hand approved posts to a connected Buffer scheduler."
+      "description": "Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected."
     }
   ],
-  "description": "Independent tools for web design, browser testing, content production and social campaigns."
+  "description": "Tools for web design, browser testing, software analysis, content creation and social media."
 }

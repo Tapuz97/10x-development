@@ -37,6 +37,10 @@ jobs:
           assert len(sources)==len(doc['plugins'])==5
           other=json.loads(Path('.claude-plugin/marketplace.json').read_text())
           assert other['name']==doc['name']
+          readme=Path('README.md').read_text()
+          for plugin in other['plugins']:
+              description=plugin.get('description','').strip()
+              assert description and description in readme, plugin['name']
           alternate={p['name']:p['source'] for p in other['plugins']}
           assert len(other['plugins'])==len(sources) and alternate.keys()==sources.keys()
           assert alternate['rea']==sources['rea']
