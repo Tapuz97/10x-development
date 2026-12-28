@@ -57,6 +57,19 @@
       "category": "Creativity"
     },
     {
+      "name": "brag",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/latent-spaces/brag.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
       "name": "social-media-automation",
       "source": {
         "source": "url",

@@ -41,6 +41,15 @@
       "description": "Create product videos, short clips, animated charts and thumbnails. Export a draft for review or scheduling."
     },
     {
+      "name": "brag",
+      "source": {
+        "source": "github",
+        "repo": "latent-spaces/brag",
+        "ref": "main"
+      },
+      "description": "Turn a project into a short launch video with /brag, or use /brag-slim for a quicker edit."
+    },
+    {
       "name": "social-media-automation",
       "source": {
         "source": "github",

@@ -11,11 +11,16 @@ A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This r
 | <img src="assets/webdesign.svg" width="44" alt=""><br>[WebDesign](https://github.com/Tapuz97/webdesign-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build responsive websites with shadcn components, add scroll animations and refine existing layouts. |
 | <img src="assets/browser-automation.svg" width="44" alt=""><br>[Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors. |
 | <img src="assets/content-studio.svg" width="44" alt=""><br>[ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97 and [iArt](https://github.com/iart-ai/motion-skills) | Create product videos, short clips, animated charts and thumbnails. Export a draft for review or scheduling. |
+| <img src="https://raw.githubusercontent.com/latent-spaces/brag/51a7c5adb8d8dbd766882b12aa35dd167dfa358f/docs/assets/favicon.svg" width="44" alt=""><br>[Brag](https://github.com/latent-spaces/brag) | [Shunit Haviv Hakimi](https://github.com/shunithaviv) · Latent Spaces | Turn a project into a short launch video with /brag, or use /brag-slim for a quicker edit. |
 | <img src="assets/social-media-automation.svg" width="44" alt=""><br>[Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected. |
 | <img src="assets/rea.svg" width="44" alt=""><br>[REA](https://github.com/morluto/rea) | [morluto's official npm package](https://www.npmjs.com/package/rea-agents) | Inspect compiled programs and trace how they behave at runtime with reverse engineering tools from morluto. |
 | <img src="assets/blender-engineering.svg" width="44" alt=""><br>[Blender Engineering](https://github.com/Tapuz97/blender-engineering-plugin) | Tapuz97 | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
 | <img src="assets/makerworld.svg" width="44" alt=""><br>[MakerWorld Studio](https://github.com/Tapuz97/makerworld-studio) | Tapuz97 | Prepare print photos, covers, listings and OpenSCAD apps for MakerWorld. Save a draft or publish a verified release on request. |
 | <img src="assets/marketplace-automation.svg" width="44" alt=""><br>[Marketplace Automation](https://github.com/Tapuz97/marketplace-automation) | Tapuz97 | Improve product photos, research Israeli asking prices and write Hebrew listings for Facebook Marketplace and Yad2. Publish through Chrome on request. |
+
+### Content creation
+
+Use **ContentStudio** for clips, charts and thumbnails. Install **Brag** separately for project launch videos. Both Brag skills come from the [original plugin](https://github.com/latent-spaces/brag). Keep the [creator’s music and sound credits](https://github.com/latent-spaces/brag#credits) with any output that uses those assets.
 
 ## Installation
 
@@ -26,6 +31,7 @@ Choose your client below. The examples install **WebDesign**. To install another
 | `webdesign` | Available | Available |
 | `browser-automation` | Available | Available |
 | `content-studio` | Available | Available |
+| `brag` | Available | Available |
 | `social-media-automation` | Available | Available |
 | `blender-engineering` | Available | Available |
 | `makerworld` | Available | Available |
@@ -89,18 +95,25 @@ gemini extensions install https://github.com/Tapuz97/webdesign-plugin
 gemini extensions list
 ```
 
-For Cursor and Gemini CLI, use the linked repository for each Git-backed plugin. Marketplace Automation lives in a subfolder. Clone the project and select the plugin folder in Cursor or run the following commands for Gemini CLI.
+For Cursor and Gemini CLI, use the linked repository for each Tapuz97 plugin. Marketplace Automation lives in a subfolder. Clone the project and select the plugin folder in Cursor or run the following commands for Gemini CLI.
 
 ```sh
 git clone https://github.com/Tapuz97/marketplace-automation.git
 gemini extensions install ./marketplace-automation/plugins/marketplace-automation
 ```
 
+For Brag in Cursor or Gemini CLI, use the creator’s [skills installer](https://github.com/latent-spaces/brag#readme) from your project directory.
+
+```sh
+npx skills add https://github.com/latent-spaces/brag --skill brag
+npx skills add https://github.com/latent-spaces/brag --skill brag-slim
+```
+
 For REA, follow [morluto’s instructions](https://github.com/morluto/rea). [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
 
 ## Updates and attribution
 
-The seven Git pointers follow each plugin’s public `main` branch. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) checks all five manifest versions at the same commit and prints each version and commit in the run log. It also monitors the last successful dependency refresh for every repository.
+The eight Git pointers follow each plugin’s public `main` branch. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) compares the five host manifests in each Tapuz97 project and monitors those seven dependency refreshes. For Brag it checks the creator’s repository identity, the three published manifests and both skill paths. The run log records the version and commit checked for each plugin.
 
 REA stays on [morluto’s npm package](https://www.npmjs.com/package/rea-agents). Every six hours the workflow compares the stable npm release with [GitHub Releases](https://github.com/morluto/rea/releases), verifies the package integrity and checks both bundled manifests before updating the two npm pointers. If the sources disagree, the workflow fails and keeps the existing version. The REA artwork here belongs to this catalog. The creator supplies the installed plugin and its icon.
 
