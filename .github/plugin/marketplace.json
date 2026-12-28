@@ -21,7 +21,25 @@
         "ref": "main"
       },
       "description": "Automate Chrome with the Playwright CLI and MCP server to test user flows, capture screenshots, and diagnose browser errors."
+    },
+    {
+      "name": "content-studio",
+      "source": {
+        "source": "github",
+        "repo": "Tapuz97/content-studio-plugin",
+        "ref": "main"
+      },
+      "description": "Create cinematic product videos, thumbnails, animated charts, infographics and transparent overlays. Prepare finished files for a separate publishing workflow."
+    },
+    {
+      "name": "social-media-automation",
+      "source": {
+        "source": "github",
+        "repo": "Tapuz97/social-media-automation-plugin",
+        "ref": "main"
+      },
+      "description": "Plan campaigns, review local posts, export a calendar and analyze performance. Optionally hand approved posts to a connected Buffer scheduler."
     }
   ],
-  "description": "Independent plugins for web design and browser testing."
+  "description": "Independent tools for web design, browser testing, content production and social campaigns."
 }

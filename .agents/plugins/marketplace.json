@@ -42,6 +42,32 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "content-studio",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/content-studio-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "social-media-automation",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/social-media-automation-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

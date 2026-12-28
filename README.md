@@ -1,11 +1,13 @@
 # 10x-development
 
-A public Codex plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This repository contains the [catalog](.agents/plugins/marketplace.json) and its checks. Each plugin lives in its own project.
+A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This repository contains the [catalog](.agents/plugins/marketplace.json) and its checks. Each plugin lives in its own project.
 
 | Plugin | Source | What it does |
 | --- | --- | --- |
 | [WebUi](https://github.com/Tapuz97/webui-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build websites, add scroll animations and refine existing interfaces. |
 | [Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Automate Chrome, test flows and capture screenshots. |
+| [ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97 and [iArt](https://github.com/iart-ai/motion-skills) | Turn product footage and data into videos, short clips and thumbnails. Deliver a verified draft file. |
+| [Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Import a draft, review a local calendar, coordinate optional connected delivery and analyze results. |
 | [REA](https://github.com/morluto/rea) | [morluto's official npm package](https://www.npmjs.com/package/rea-agents) | Reverse engineering and software analysis. |
 
 ## Browse the catalog
@@ -19,11 +21,11 @@ Choose an entry in the plugin picker or install one by ID, for example `codex pl
 
 ## Updates and attribution
 
-The first two entries follow the main branches of independent packaging repositories. Each repository tracks creator updates and retains its own notices and license files. REA follows the version in its [official catalog](https://github.com/morluto/rea/blob/main/.agents/plugins/marketplace.json). The daily catalog workflow checks the pointers and refreshes that version.
+The Git-backed entries follow the main branches of independent packaging repositories. Each repository tracks creator updates and retains its own notices and license files. REA follows the version in its [official catalog](https://github.com/morluto/rea/blob/main/.agents/plugins/marketplace.json). The daily catalog workflow checks the pointers and refreshes that version.
 
 Run `codex plugin marketplace upgrade 10x-development` to refresh the catalog snapshot. Installed plugins have a separate update lifecycle. For a plugin issue, use the linked plugin repository. For a broken pointer, open an issue here.
 
-The daily catalog check also flags disabled or failing WebUi and Browser Automation updates, or a gap of more than 52 hours since the last completed main-branch refresh. This monitor runs independently of REA pointer updates. [View checks](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml).
+The daily catalog check also flags disabled or failing Git-backed plugin updates, or a gap of more than 52 hours since the last completed main-branch refresh. This monitor runs independently of REA pointer updates. [View checks](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml).
 
 ## Client compatibility
 
@@ -32,8 +34,8 @@ The daily catalog check also flags disabled or failing WebUi and Browser Automat
 | Codex and ChatGPT desktop with local plugin support | Use the [Codex catalog](.agents/plugins/marketplace.json) and the local marketplace commands above. |
 | Claude Code | Run `/plugin marketplace add Tapuz97/10x-development` and browse the [Claude catalog](.claude-plugin/marketplace.json). |
 | GitHub Copilot CLI | Run `copilot plugin marketplace add Tapuz97/10x-development` and browse the [Git catalog](.github/plugin/marketplace.json). |
-| Cursor | Use the WebUi or Browser Automation repository directly in clients that support custom Cursor plugins. |
-| Gemini CLI | Use the WebUi or Browser Automation repository URL with `gemini extensions install`. |
+| Cursor | Use the selected Git-backed plugin repository directly in clients that support custom Cursor plugins. |
+| Gemini CLI | Use the selected Git-backed plugin repository URL with `gemini extensions install`. |
 
 REA uses its creator's npm distribution in the Codex and Claude catalogs. The Copilot catalog includes only Git-backed sources. Other REA integrations are managed by the [original project](https://github.com/morluto/rea).
 
