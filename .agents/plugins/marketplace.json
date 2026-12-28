@@ -1,0 +1,47 @@
+{
+  "name": "10x-development",
+  "interface": {
+    "displayName": "10x-development"
+  },
+  "plugins": [
+    {
+      "name": "webui",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/webui-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "browser-automation",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/browser-automation-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "rea",
+      "source": {
+        "source": "npm",
+        "package": "rea-agents",
+        "version": "7.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
