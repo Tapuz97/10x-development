@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: '47 5 * * *'
+    - cron: '47 5,11,17,23 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,75 +15,23 @@ jobs:
     outputs:
       version: ${{ steps.catalog.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Verify public plugin manifests and creator catalog
         id: catalog
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python - <<'PY'
-          import json, os, re, subprocess, urllib.request
-          from pathlib import Path
-          def api(path):
-              return json.loads(subprocess.check_output(['gh','api','repos/'+path,'-H','Accept: application/vnd.github.raw+json']))
-          def ver(v):
-              assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',v)
-              return tuple(map(int,v.split('.')))
-          doc=json.loads(Path('.agents/plugins/marketplace.json').read_text())
-          assert doc['name']=='10x-development'
-          sources={p['name']:p['source'] for p in doc['plugins']}
-          assert len(sources)==len(doc['plugins'])==5
-          other=json.loads(Path('.claude-plugin/marketplace.json').read_text())
-          assert other['name']==doc['name']
-          readme=Path('README.md').read_text()
-          for plugin in other['plugins']:
-              description=plugin.get('description','').strip()
-              assert description and description in readme, plugin['name']
-          alternate={p['name']:p['source'] for p in other['plugins']}
-          assert len(other['plugins'])==len(sources) and alternate.keys()==sources.keys()
-          assert alternate['rea']==sources['rea']
-          copilot=json.loads(Path('.github/plugin/marketplace.json').read_text())
-          assert copilot['name']==doc['name']
-          assert copilot['plugins']==[p for p in other['plugins'] if p['source']['source']=='github']
-          for name in sorted(sources.keys() - {'rea'}):
-              repo=f'Tapuz97/{name}-plugin'
-              assert sources[name]==dict(source='url',url=f'https://github.com/{repo}.git',ref='main')
-              assert alternate[name]==dict(source='github',repo=repo,ref='main')
-              metadata=api(repo)
-              assert not metadata['private'] and metadata['owner']['id']==103029727
-              commit=api(repo+'/commits/main')['sha']
-              manifests=[api(repo+'/contents/'+f+'?ref='+commit) for f in ('plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json','.cursor-plugin/plugin.json','gemini-extension.json')]
-              assert all(m['name']==name and m['version']==manifests[0]['version'] for m in manifests)
-              ver(manifests[0]['version'])
-              print(name, manifests[0]['version'], commit)
-          repo=api('morluto/rea')
-          assert (repo['id'],repo['owner']['id'])==(1209966933,76467478)
-          listing=api('morluto/rea/contents/.agents/plugins/marketplace.json?ref=main')
-          src=next(p['source'] for p in listing['plugins'] if p['name']=='rea')
-          for entry in (sources['rea'],src):
-              assert entry==dict(source='npm',package='rea-agents',version=entry['version'])
-          v=src['version']
-          assert ver(v)>=ver(sources['rea']['version'])
-          with urllib.request.urlopen('https://registry.npmjs.org/rea-agents/'+v,timeout=20) as r:
-              pkg=json.load(r)
-          assert pkg['name']=='rea-agents' and pkg['license']=='MIT' and pkg['version']==v
-          assert pkg['repository']['url']=='git+https://github.com/morluto/rea.git'
-          assert pkg['dist']['integrity'].startswith('sha512-')
-          print('rea',v)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-              print('version='+v,file=out)
-          PY
+        run: python .github/check_catalog.py
   refresh:
-    needs: verify
+    needs: [verify, monitor]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Publish creator-selected REA pointer if changed
+      - uses: actions/checkout@v6
+      - name: Publish verified stable REA pointer if changed
         env:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
@@ -103,8 +51,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Detect disabled, failing or stale creator refreshes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -118,7 +69,10 @@ jobs:
               return json.loads(subprocess.check_output(['gh', 'api', url], timeout=30))
 
           errors = []
-          for repo in ['webdesign-plugin', 'browser-automation-plugin', 'content-studio-plugin', 'social-media-automation-plugin']:
+          import sys
+          sys.path.insert(0, '.github')
+          from check_catalog import PROJECTS
+          for repo in PROJECTS.values():
               endpoint = f'repos/Tapuz97/{repo}/actions/workflows/refresh.yml'
               workflow = api(endpoint)
               if workflow['state'] != 'active':
@@ -131,7 +85,8 @@ jobs:
                   continue
               print(repo, run['html_url'], run['conclusion'], run['created_at'])
               age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(run['created_at'].replace('Z','+00:00'))
-              if age > dt.timedelta(hours=52) or run['conclusion'] != 'success':
+              limit = 9 * 24 if repo == 'blender-engineering-plugin' else 52
+              if age > dt.timedelta(hours=limit) or run['conclusion'] != 'success':
                   errors.append(f"{repo} refresh needs attention: {run['html_url']}")
           for error in errors:
               print('::error::' + error)

@@ -27,7 +27,7 @@
       "source": {
         "source": "npm",
         "package": "rea-agents",
-        "version": "7.1.0"
+        "version": "7.2.0"
       },
       "description": "Inspect compiled programs and trace how they behave at runtime with reverse engineering tools from morluto."
     },
@@ -48,7 +48,35 @@
         "ref": "main"
       },
       "description": "Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected."
+    },
+    {
+      "name": "blender-engineering",
+      "source": {
+        "source": "github",
+        "repo": "Tapuz97/blender-engineering-plugin",
+        "ref": "main"
+      },
+      "description": "Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing."
+    },
+    {
+      "name": "makerworld",
+      "source": {
+        "source": "github",
+        "repo": "Tapuz97/makerworld-studio",
+        "ref": "main"
+      },
+      "description": "Prepare print photos, covers, listings and OpenSCAD apps for MakerWorld. Save a draft or publish a verified release on request."
+    },
+    {
+      "name": "marketplace-automation",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Tapuz97/marketplace-automation.git",
+        "ref": "main",
+        "path": "plugins/marketplace-automation"
+      },
+      "description": "Improve product photos, research Israeli asking prices and write Hebrew listings for Facebook Marketplace and Yad2. Publish through Chrome on request."
     }
   ],
-  "description": "Tools for web design, browser testing, software analysis, content creation and social media."
+  "description": "Plugins for design, development, content creation, 3D printing and marketplace listings."
 }

@@ -35,7 +35,7 @@
       "source": {
         "source": "npm",
         "package": "rea-agents",
-        "version": "7.1.0"
+        "version": "7.2.0"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -62,6 +62,46 @@
         "source": "url",
         "url": "https://github.com/Tapuz97/social-media-automation-plugin.git",
         "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "blender-engineering",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/blender-engineering-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "makerworld",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/makerworld-studio.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "marketplace-automation",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Tapuz97/marketplace-automation.git",
+        "ref": "main",
+        "path": "plugins/marketplace-automation"
       },
       "policy": {
         "installation": "AVAILABLE",

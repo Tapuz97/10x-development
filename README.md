@@ -1,3 +1,5 @@
+<img src="assets/10x-development.svg" width="92" alt="10x">
+
 # 10x-development
 
 A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This repository contains the [catalog](.agents/plugins/marketplace.json) and its checks. Each plugin lives in its own project.
@@ -6,21 +8,14 @@ A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This r
 
 | Plugin | Source | What it does |
 | --- | --- | --- |
-| [WebDesign](https://github.com/Tapuz97/webdesign-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build responsive websites with shadcn components, add scroll animations and refine existing layouts. |
-| [Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors. |
-| [ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97 and [iArt](https://github.com/iart-ai/motion-skills) | Create product videos, short clips, animated charts and thumbnails. Export a draft for review or scheduling. |
-| [Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected. |
-| [REA](https://github.com/morluto/rea) | [morluto's official npm package](https://www.npmjs.com/package/rea-agents) | Inspect compiled programs and trace how they behave at runtime with reverse engineering tools from morluto. |
-
-## Standalone plugins
-
-These plugins have separate setup instructions and are not yet in the marketplace picker.
-
-| Plugin | Access | What it does |
-| --- | --- | --- |
-| [Blender Engineering](https://github.com/Tapuz97/blender-engineering-plugin) | Public | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
-| [MakerWorld Studio](https://github.com/Tapuz97/makerworld-studio) | Public | Prepare print photos, covers, listings and OpenSCAD apps for MakerWorld. Save a draft or publish a verified release on request. |
-| [Marketplace Automation](https://github.com/Tapuz97/marketplace-automation) | Public | Improve product photos, research Israeli asking prices and write Hebrew listings for Facebook Marketplace and Yad2. Publish through Chrome on request. |
+| <img src="assets/webdesign.svg" width="44" alt=""><br>[WebDesign](https://github.com/Tapuz97/webdesign-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build responsive websites with shadcn components, add scroll animations and refine existing layouts. |
+| <img src="assets/browser-automation.svg" width="44" alt=""><br>[Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors. |
+| <img src="assets/content-studio.svg" width="44" alt=""><br>[ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97 and [iArt](https://github.com/iart-ai/motion-skills) | Create product videos, short clips, animated charts and thumbnails. Export a draft for review or scheduling. |
+| <img src="assets/social-media-automation.svg" width="44" alt=""><br>[Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected. |
+| <img src="assets/rea.svg" width="44" alt=""><br>[REA](https://github.com/morluto/rea) | [morluto's official npm package](https://www.npmjs.com/package/rea-agents) | Inspect compiled programs and trace how they behave at runtime with reverse engineering tools from morluto. |
+| <img src="assets/blender-engineering.svg" width="44" alt=""><br>[Blender Engineering](https://github.com/Tapuz97/blender-engineering-plugin) | Tapuz97 | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
+| <img src="assets/makerworld.svg" width="44" alt=""><br>[MakerWorld Studio](https://github.com/Tapuz97/makerworld-studio) | Tapuz97 | Prepare print photos, covers, listings and OpenSCAD apps for MakerWorld. Save a draft or publish a verified release on request. |
+| <img src="assets/marketplace-automation.svg" width="44" alt=""><br>[Marketplace Automation](https://github.com/Tapuz97/marketplace-automation) | Tapuz97 | Improve product photos, research Israeli asking prices and write Hebrew listings for Facebook Marketplace and Yad2. Publish through Chrome on request. |
 
 ## Installation
 
@@ -32,7 +27,12 @@ Choose your client below. The examples install **WebDesign**. To install another
 | `browser-automation` | Available | Available |
 | `content-studio` | Available | Available |
 | `social-media-automation` | Available | Available |
+| `blender-engineering` | Available | Available |
+| `makerworld` | Available | Available |
+| `marketplace-automation` | Available | Available |
 | `rea` | Requires npm support | See [creator instructions](https://github.com/morluto/rea) |
+
+For Blender Engineering, install Blender and the Blender Lab extension. For MakerWorld Studio, follow the [dependency and browser setup](https://github.com/Tapuz97/makerworld-studio#install-and-test). Marketplace Automation requires Python and uv. Signing in to a seller account is only needed for account-specific work.
 
 ### Claude Code
 
@@ -89,15 +89,22 @@ gemini extensions install https://github.com/Tapuz97/webdesign-plugin
 gemini extensions list
 ```
 
-For Cursor and Gemini CLI, the four Git-backed plugins above use `Tapuz97/<plugin-id>-plugin`. Blender Engineering also supports both clients through its [own repository](https://github.com/Tapuz97/blender-engineering-plugin). For REA, follow [morluto’s instructions](https://github.com/morluto/rea). [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
+For Cursor and Gemini CLI, use the linked repository for each Git-backed plugin. Marketplace Automation lives in a subfolder. Clone the project and select the plugin folder in Cursor or run the following commands for Gemini CLI.
+
+```sh
+git clone https://github.com/Tapuz97/marketplace-automation.git
+gemini extensions install ./marketplace-automation/plugins/marketplace-automation
+```
+
+For REA, follow [morluto’s instructions](https://github.com/morluto/rea). [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
 
 ## Updates and attribution
 
-The Git-backed entries follow the main branches of independent packaging repositories. Each repository tracks creator updates and retains its own notices and license files. REA follows the version in its [official catalog](https://github.com/morluto/rea/blob/main/.agents/plugins/marketplace.json). The daily catalog workflow checks the pointers and refreshes that version.
+The seven Git pointers follow each plugin’s public `main` branch. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) checks all five manifest versions at the same commit and prints each version and commit in the run log. It also monitors the last successful dependency refresh for every repository.
+
+REA stays on [morluto’s npm package](https://www.npmjs.com/package/rea-agents). Every six hours the workflow compares the stable npm release with [GitHub Releases](https://github.com/morluto/rea/releases), verifies the package integrity and checks both bundled manifests before updating the two npm pointers. If the sources disagree, the workflow fails and keeps the existing version. The REA artwork here belongs to this catalog. The creator supplies the installed plugin and its icon.
 
 Run `codex plugin marketplace upgrade 10x-development` to refresh the catalog snapshot. Installed plugins have a separate update lifecycle. For a plugin issue, use the linked plugin repository. For a broken pointer, open an issue here.
-
-The daily catalog check also flags disabled or failing Git-backed plugin updates, or a gap of more than 52 hours since the last completed main-branch refresh. This monitor runs independently of REA pointer updates. [View checks](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml).
 
 ### Adding a packaged plugin
 
