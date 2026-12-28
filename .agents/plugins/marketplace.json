@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "webui",
+      "name": "webdesign",
       "source": {
         "source": "url",
-        "url": "https://github.com/Tapuz97/webui-plugin.git",
+        "url": "https://github.com/Tapuz97/webdesign-plugin.git",
         "ref": "main"
       },
       "policy": {

@@ -114,7 +114,7 @@ jobs:
               return json.loads(subprocess.check_output(['gh', 'api', url], timeout=30))
 
           errors = []
-          for repo in ['webui-plugin', 'browser-automation-plugin', 'content-studio-plugin', 'social-media-automation-plugin']:
+          for repo in ['webdesign-plugin', 'browser-automation-plugin', 'content-studio-plugin', 'social-media-automation-plugin']:
               endpoint = f'repos/Tapuz97/{repo}/actions/workflows/refresh.yml'
               workflow = api(endpoint)
               if workflow['state'] != 'active':

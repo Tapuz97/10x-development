@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "webui",
+      "name": "webdesign",
       "source": {
         "source": "github",
-        "repo": "Tapuz97/webui-plugin",
+        "repo": "Tapuz97/webdesign-plugin",
         "ref": "main"
       },
       "description": "Build responsive sites, choreograph scroll sequences and entrance effects, and refine existing screens with Unslop."

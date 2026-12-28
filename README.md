@@ -4,7 +4,7 @@ A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This r
 
 | Plugin | Source | What it does |
 | --- | --- | --- |
-| [WebUi](https://github.com/Tapuz97/webui-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build websites, add scroll animations and refine existing interfaces. |
+| [WebDesign](https://github.com/Tapuz97/webdesign-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build websites, add scroll animations and refine existing interfaces. |
 | [Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Automate Chrome, test flows and capture screenshots. |
 | [ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97 and [iArt](https://github.com/iart-ai/motion-skills) | Turn product footage and data into videos, short clips and thumbnails. Deliver a verified draft file. |
 | [Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Import a draft, review a local calendar, coordinate optional connected delivery and analyze results. |
@@ -17,7 +17,7 @@ codex plugin marketplace add Tapuz97/10x-development --ref main
 codex plugin list --marketplace 10x-development --available --json
 ```
 
-Choose an entry in the plugin picker or install one by ID, for example `codex plugin add webui@10x-development`. Review the plugin's permissions and prerequisites first. If you already run a standalone MCP server, check for duplicates.
+Choose an entry in the plugin picker or install one by ID, for example `codex plugin add webdesign@10x-development`. Review the plugin's permissions and prerequisites first. If you already run a standalone MCP server, check for duplicates.
 
 ## Updates and attribution
 
