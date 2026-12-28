@@ -84,3 +84,42 @@ jobs:
           git commit -m "Follow official REA catalog version $VERSION"
           git push origin HEAD:main
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    steps:
+      - name: Detect disabled, failing or stale creator refreshes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          import subprocess
+
+          def api(url):
+              return json.loads(subprocess.check_output(['gh', 'api', url], timeout=30))
+
+          errors = []
+          for repo in ['webui-plugin', 'browser-automation-plugin']:
+              endpoint = f'repos/Tapuz97/{repo}/actions/workflows/refresh.yml'
+              workflow = api(endpoint)
+              if workflow['state'] != 'active':
+                  errors.append(f'{repo} refresh is {workflow["state"]}')
+                  continue
+              runs = api(endpoint + '/runs?branch=main&status=completed&per_page=20')['workflow_runs']
+              run = next((r for r in runs if r['event'] in ('schedule', 'workflow_dispatch')), None)
+              if not run:
+                  errors.append(f'{repo} has no completed main refresh')
+                  continue
+              print(repo, run['html_url'], run['conclusion'], run['created_at'])
+              age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(run['created_at'].replace('Z','+00:00'))
+              if age > dt.timedelta(hours=52) or run['conclusion'] != 'success':
+                  errors.append(f"{repo} refresh needs attention: {run['html_url']}")
+          for error in errors:
+              print('::error::' + error)
+          raise SystemExit(bool(errors))
+          PY
