@@ -1,0 +1,27 @@
+{
+  "name": "10x-development",
+  "owner": {
+    "name": "Tapuz97"
+  },
+  "plugins": [
+    {
+      "name": "webui",
+      "source": {
+        "source": "github",
+        "repo": "Tapuz97/webui-plugin",
+        "ref": "main"
+      },
+      "description": "Build responsive sites, choreograph scroll sequences and entrance effects, and refine existing screens with Unslop."
+    },
+    {
+      "name": "browser-automation",
+      "source": {
+        "source": "github",
+        "repo": "Tapuz97/browser-automation-plugin",
+        "ref": "main"
+      },
+      "description": "Automate Chrome with the Playwright CLI and MCP server to test user flows, capture screenshots, and diagnose browser errors."
+    }
+  ],
+  "description": "Independent plugins for web design and browser testing."
+}

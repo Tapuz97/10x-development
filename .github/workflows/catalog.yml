@@ -35,13 +35,22 @@ jobs:
           assert doc['name']=='10x-development'
           sources={p['name']:p['source'] for p in doc['plugins']}
           assert len(sources)==len(doc['plugins'])==3
+          other=json.loads(Path('.claude-plugin/marketplace.json').read_text())
+          assert other['name']==doc['name']
+          alternate={p['name']:p['source'] for p in other['plugins']}
+          assert len(other['plugins'])==len(sources) and alternate.keys()==sources.keys()
+          assert alternate['rea']==sources['rea']
+          copilot=json.loads(Path('.github/plugin/marketplace.json').read_text())
+          assert copilot['name']==doc['name']
+          assert copilot['plugins']==[p for p in other['plugins'] if p['source']['source']=='github']
           for name in ('webui','browser-automation'):
               repo=f'Tapuz97/{name}-plugin'
               assert sources[name]==dict(source='url',url=f'https://github.com/{repo}.git',ref='main')
+              assert alternate[name]==dict(source='github',repo=repo,ref='main')
               metadata=api(repo)
               assert not metadata['private'] and metadata['owner']['id']==103029727
               commit=api(repo+'/commits/main')['sha']
-              manifests=[api(repo+'/contents/'+f+'?ref='+commit) for f in ('plugin.json','.codex-plugin/plugin.json')]
+              manifests=[api(repo+'/contents/'+f+'?ref='+commit) for f in ('plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json','.cursor-plugin/plugin.json','gemini-extension.json')]
               assert all(m['name']==name and m['version']==manifests[0]['version'] for m in manifests)
               ver(manifests[0]['version'])
               print(name, manifests[0]['version'], commit)
@@ -74,13 +83,14 @@ jobs:
         env:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
-          file=.agents/plugins/marketplace.json
-          jq --arg v "$VERSION" '(.plugins[] | select(.name == "rea").source.version) = $v' "$file" > "$RUNNER_TEMP/catalog.json"
-          cp "$RUNNER_TEMP/catalog.json" "$file"
-          git diff --quiet -- "$file" && exit 0
+          for file in .agents/plugins/marketplace.json .claude-plugin/marketplace.json; do
+            jq --arg v "$VERSION" '(.plugins[] | select(.name == "rea").source.version) = $v' "$file" > "$RUNNER_TEMP/catalog.json"
+            cp "$RUNNER_TEMP/catalog.json" "$file"
+            git add "$file"
+          done
+          git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$file"
           git commit -m "Follow official REA catalog version $VERSION"
           git push origin HEAD:main
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"

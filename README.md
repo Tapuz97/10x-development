@@ -24,3 +24,21 @@ The first two entries follow the main branches of independent packaging reposito
 Run `codex plugin marketplace upgrade 10x-development` to refresh the catalog snapshot. Installed plugins have a separate update lifecycle. For a plugin issue, use the linked plugin repository. For a broken pointer, open an issue here.
 
 The daily catalog check also flags disabled or failing WebUi and Browser Automation updates, or a gap of more than 52 hours since the last completed main-branch refresh. This monitor runs independently of REA pointer updates. [View checks](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml).
+
+## Client compatibility
+
+| Client | How to find the plugins |
+| --- | --- |
+| Codex and ChatGPT desktop with local plugin support | Use the [Codex catalog](.agents/plugins/marketplace.json) and the local marketplace commands above. |
+| Claude Code | Run `/plugin marketplace add Tapuz97/10x-development` and browse the [Claude catalog](.claude-plugin/marketplace.json). |
+| GitHub Copilot CLI | Run `copilot plugin marketplace add Tapuz97/10x-development` and browse the [Git catalog](.github/plugin/marketplace.json). |
+| Cursor | Use the WebUi or Browser Automation repository directly in clients that support custom Cursor plugins. |
+| Gemini CLI | Use the WebUi or Browser Automation repository URL with `gemini extensions install`. |
+
+REA uses its creator's npm distribution in the Codex and Claude catalogs. The Copilot catalog includes only Git-backed sources. Other REA integrations are managed by the [original project](https://github.com/morluto/rea).
+
+The tools run on the client machine. ChatGPT web and mobile require a separately hosted integration to reach local MCP services. The catalog does not provision network access or publish to a vendor directory.
+
+### Adding a packaged plugin
+
+Provide a portable Agent Plugins manifest, skills and MCP configuration, plus Codex, Claude Code, Cursor and Gemini metadata. Keep version and command updates synchronized and test the package before publishing. Verify Claude and Gemini with their validators, and check local discovery through Copilot CLI. Add the matching pointers in each supported catalog. Preserve the creator's licenses and document any host restrictions.
