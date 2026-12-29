@@ -1,0 +1,16 @@
+{
+  "repository": "pedrambuilds/youtube-agent-skill",
+  "repository_id": 1497055079,
+  "owner_id": 367956762,
+  "commit": "81ff0e012a2375c3edb882eb546e4f2f8bd9b289",
+  "license": "MIT",
+  "files": {
+    "LICENSE": "7ec8614c6636482f52261c85a0588cc17c8a257d",
+    "skills/yt-hook/SKILL.md": "0d044fbaa38e78228187b9e3f8ef50db35001960",
+    "skills/yt-seo/SKILL.md": "43de30e148ef08335b45e8b902bf096e6dbf4657",
+    "skills/yt-seo/seocheck.py": "08fdb7b2561b9d4b363de47ded0c35f8625883dc",
+    "skills/yt-title/SKILL.md": "2a841154b43eb8c0d35149443f1f657d3de17f7f",
+    "skills/yt-title/titlecheck.py": "9cb5fbde559ea749f92f6c32250cbfd5f857cae8",
+    "skills/yt-title/titles.json": "68519f7d4123367395ced92ca13cdb8a78a07aed"
+  }
+}

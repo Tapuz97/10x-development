@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "social-media-automation",
+  "description": "Plan campaigns, review local posts, export a calendar and analyze performance. Optionally hand approved posts to a connected Buffer scheduler.",
+  "version": "0.1.1",
+  "author": {
+    "name": "Tapuz97"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Social Media Automation",
+        "developerName": "Tapuz97",
+        "category": "Productivity",
+        "shortDescription": "Plan and review social posts",
+        "longDescription": "Plan campaigns, review local posts, export a calendar and analyze performance. Optionally hand approved posts to a connected Buffer scheduler.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "Plan a week of posts for this campaign.",
+          "Review due posts and check their source files.",
+          "Compare engagement by platform from my analytics CSV."
+        ]
+      }
+    }
+  }
+}

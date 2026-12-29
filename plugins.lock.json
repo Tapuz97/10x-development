@@ -1,0 +1,66 @@
+{
+  "webdesign": {
+    "repository": "Tapuz97/webdesign-plugin",
+    "commit": "a9c9d1ff57771701ece8e67cb4641ef7a7c97ef4",
+    "version": "0.3.2",
+    "sha256": "f963b4f89f48828c5867d7ed0421e06822bdfad7583ab1ce9410153dfea77a9b",
+    "executables": []
+  },
+  "browser-automation": {
+    "repository": "Tapuz97/browser-automation-plugin",
+    "commit": "139543a52b0d95ec3828971d6c0ae4dd3773650e",
+    "version": "0.2.1",
+    "sha256": "c1070f2ed206d06cbeaed4d8ad7c27cdc649f1ea7d779c44695f42e3b5b7c827",
+    "executables": [
+      "skills/playwright/scripts/playwright_cli.sh"
+    ]
+  },
+  "content-studio": {
+    "repository": "Tapuz97/content-studio-plugin",
+    "commit": "719848ab05fcc0a402cba4a66c3e08c0d2d7e0b6",
+    "version": "0.1.1",
+    "sha256": "5843adb8961b08c291fd29e2d7bd244711f409667a377efe5b7bcc0d0b45b600",
+    "executables": [
+      "skills/animated-infographic/scripts/contact-sheet.sh",
+      "skills/animated-infographic/scripts/probe-mp4.sh",
+      "skills/animated-infographic/scripts/seek-shot.sh",
+      "skills/animation-principles/scripts/contact-sheet.sh",
+      "skills/animation-principles/scripts/probe-mp4.sh",
+      "skills/animation-principles/scripts/seek-shot.sh",
+      "skills/chart-animation/scripts/contact-sheet.sh",
+      "skills/chart-animation/scripts/probe-mp4.sh",
+      "skills/chart-animation/scripts/seek-shot.sh",
+      "skills/motion-art-direction/scripts/contact-sheet.sh",
+      "skills/motion-art-direction/scripts/probe-mp4.sh",
+      "skills/motion-art-direction/scripts/seek-shot.sh"
+    ]
+  },
+  "social-media-automation": {
+    "repository": "Tapuz97/social-media-automation-plugin",
+    "commit": "13c6161aa6cfbb87897ab57e764b6efae228f477",
+    "version": "0.1.1",
+    "sha256": "a3e33ad35c618f67ea1801ab9c451cc312eff730397f50f1dd7627da593c2e76",
+    "executables": []
+  },
+  "blender-engineering": {
+    "repository": "Tapuz97/blender-engineering-plugin",
+    "commit": "095fc4ecbf2c00f16c67689025e172aa2ae9d30c",
+    "version": "0.8.1",
+    "sha256": "ed675ac39074db321f0c7298acc40b12b7fb5072fc4b0fa2ec22887412940228",
+    "executables": []
+  },
+  "makerworld": {
+    "repository": "Tapuz97/makerworld-studio",
+    "commit": "0cae0d5125bc8063fd52f2217c0c9e0d4dfca736",
+    "version": "0.3.3",
+    "sha256": "d0a95da874e5e99b441cbcdfaea8edd9131b14d16cafcb78706e73d1f7849844",
+    "executables": []
+  },
+  "marketplace-automation": {
+    "repository": "Tapuz97/marketplace-automation",
+    "commit": "abddf70b19d54413f58ca2cb414036210138aa0a",
+    "version": "1.1.3",
+    "sha256": "fbefdbfdd68144896c5d1983bd52b4667577c0d80e925476330fea2534f11618",
+    "executables": []
+  }
+}

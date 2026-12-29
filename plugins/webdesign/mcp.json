@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "shadcn": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcn@4.24.1",
+        "mcp"
+      ]
+    },
+    "shadcnspace": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcnspace-mcp@1.3.0"
+      ]
+    }
+  }
+}

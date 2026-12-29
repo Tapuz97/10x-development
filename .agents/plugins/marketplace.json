@@ -7,9 +7,8 @@
     {
       "name": "webdesign",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/webdesign-plugin.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/webdesign"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,9 +19,8 @@
     {
       "name": "browser-automation",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/browser-automation-plugin.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/browser-automation"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -41,14 +39,18 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Developer Tools",
+      "interface": {
+        "displayName": "REA",
+        "shortDescription": "Inspect binaries and trace runtime behavior",
+        "developerName": "morluto"
+      }
     },
     {
       "name": "content-studio",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/content-studio-plugin.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/content-studio"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -67,14 +69,18 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creativity"
+      "category": "Creativity",
+      "interface": {
+        "displayName": "Brag",
+        "shortDescription": "Turn a project into a launch video",
+        "developerName": "Latent Spaces"
+      }
     },
     {
       "name": "social-media-automation",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/social-media-automation-plugin.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/social-media-automation"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -85,9 +91,8 @@
     {
       "name": "blender-engineering",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/blender-engineering-plugin.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/blender-engineering"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -98,9 +103,8 @@
     {
       "name": "makerworld",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/makerworld-studio.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/makerworld"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -111,10 +115,8 @@
     {
       "name": "marketplace-automation",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Tapuz97/marketplace-automation.git",
-        "ref": "main",
-        "path": "plugins/marketplace-automation"
+        "source": "local",
+        "path": "./plugins/marketplace-automation"
       },
       "policy": {
         "installation": "AVAILABLE",

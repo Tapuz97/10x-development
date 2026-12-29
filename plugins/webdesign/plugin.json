@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "webdesign",
+  "version": "0.3.2",
+  "description": "Build responsive sites, choreograph scroll sequences and entrance effects, and refine existing screens with Unslop.",
+  "author": {
+    "name": "MotionSites and Damir Sokolovsky (Unslop)"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WebDesign",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.png",
+        "shortDescription": "Design and animate web UIs",
+        "longDescription": "Build responsive sites, choreograph scroll sequences and entrance effects, and refine existing screens with Unslop.",
+        "developerName": "MotionSites, Damir Sokolovsky, shadcn and Shadcn Space",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Build a responsive landing page for this project.",
+          "Polish this UI with Unslop.",
+          "Add a cinematic scroll sequence with a reduced-motion fallback."
+        ]
+      }
+    }
+  }
+}

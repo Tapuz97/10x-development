@@ -1,4 +1,6 @@
 """Validate catalog pointers against public main branches and published REA releases."""
+import sys
+from distribute import distribute
 import base64
 import hashlib
 import io
@@ -106,13 +108,14 @@ def main():
         icon = f'assets/{name}.svg'
         assert icon in readme and Path(icon).is_file(), name
     assert codex['rea']['source'] == claude['rea']['source']
+    sources = {}
     for name, slug in PROJECTS.items():
         repo = 'Tapuz97/' + slug
         url = f'https://github.com/{repo}.git'
         subdir = 'plugins/marketplace-automation' if name == 'marketplace-automation' else ''
         extra = {'path': subdir} if subdir else {}
         github = dict(source='github', repo=repo, ref='main', **extra)
-        assert codex[name]['source'] == dict(source='url', url=url, ref='main', **extra)
+        assert codex[name]['source'] == dict(source='local', path='./plugins/' + name)
         assert claude[name]['source'] == (dict(source='git-subdir', url=url, ref='main', **extra) if subdir else github)
         assert copilot[name]['source'] == github and copilot[name]['description'] == claude[name]['description']
         meta = api(repo)
@@ -126,8 +129,10 @@ def main():
         v = manifests[0]['version']
         version(v)
         assert all(m['name'] == name and m['version'] == v for m in manifests), (name, sha)
+        sources[name] = (repo, sha, subdir, v)
         print(name, v, sha, flush=True)
     v = check_rea(codex['rea']['source'])
+    distribute(sources, '--refresh' in sys.argv)
     if 'GITHUB_OUTPUT' in os.environ:
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
             print('version=' + v, file=out)

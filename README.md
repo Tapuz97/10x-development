@@ -2,7 +2,7 @@
 
 # 10x-development
 
-A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This repository contains the [catalog](.agents/plugins/marketplace.json) and its checks. Each plugin lives in its own project.
+A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This repository contains the [catalog](.agents/plugins/marketplace.json) and generated Codex packages. Each plugin has its own source repository.
 
 ## Available in the marketplace
 
@@ -113,7 +113,11 @@ For REA, follow [morluto’s instructions](https://github.com/morluto/rea). [Gem
 
 ## Updates and attribution
 
-The eight Git pointers follow each plugin’s public `main` branch. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) compares the five host manifests in each Tapuz97 project and monitors those seven dependency refreshes. For Brag it checks the creator’s repository identity, the three published manifests and both skill paths. The run log records the version and commit checked for each plugin.
+Codex and ChatGPT desktop read the seven Tapuz97 plugins from [generated packages](plugins). This makes the artwork and descriptions available before installation. Edit the linked source repositories. The [lock file](plugins.lock.json) records each version, commit, executable path and package digest. Every six hours and on manual dispatch, CI rebuilds packages from public `main` commits, verifies metadata and icons, and publishes changes together. Run `python .github/check_catalog.py --refresh` from a clean checkout with GitHub CLI authenticated to reproduce the refresh.
+
+Claude Code and Copilot keep their Git pointers. Brag stays on the creator’s Git repository with its licensed media, and REA keeps its npm installation. Codex may show generic icons for these two remote entries before installation.
+
+The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) compares the five host manifests in each Tapuz97 project and monitors those seven dependency refreshes. For Brag it checks the creator’s repository identity, the three published manifests and both skill paths. The run log records the version and commit checked for each plugin.
 
 REA stays on [morluto’s npm package](https://www.npmjs.com/package/rea-agents). Every six hours the workflow compares the stable npm release with [GitHub Releases](https://github.com/morluto/rea/releases), verifies the package integrity and checks both bundled manifests before updating the two npm pointers. If the sources disagree, the workflow fails and keeps the existing version. The REA artwork here belongs to this catalog. The creator supplies the installed plugin and its icon.
 

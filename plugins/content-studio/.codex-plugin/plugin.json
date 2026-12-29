@@ -1,0 +1,23 @@
+{
+  "name": "content-studio",
+  "description": "Create cinematic product videos, thumbnails, animated charts, infographics and transparent overlays. Prepare finished files for a separate publishing workflow.",
+  "version": "0.1.1",
+  "author": {
+    "name": "Tapuz97 and iart.ai"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ContentStudio",
+    "shortDescription": "Create videos and thumbnails",
+    "longDescription": "Create cinematic product videos, thumbnails, animated charts, infographics and transparent overlays. Prepare finished files for a separate publishing workflow.",
+    "developerName": "Tapuz97 and iart.ai",
+    "category": "Productivity",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Turn this product flow into a short cinematic demo.",
+      "Create two thumbnail options from the strongest frame.",
+      "Animate the key comparison in this dataset."
+    ]
+  }
+}
