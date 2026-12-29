@@ -1,8 +1,8 @@
 {
   "name": "content-studio",
-  "description": "Create cinematic product videos, thumbnails, animated charts, infographics and transparent overlays. Prepare finished files for a separate publishing workflow.",
-  "version": "0.1.1",
+  "description": "Create launch videos with Brag and Brag Slim, edit clips, design thumbnails and animate charts, infographics and overlays.",
+  "version": "0.2.0",
   "author": {
-    "name": "Tapuz97 and iart.ai"
+    "name": "Tapuz97, iart.ai and Shunit Haviv Hakimi"
   }
 }

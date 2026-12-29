@@ -12,14 +12,11 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      version: ${{ steps.catalog.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Verify public plugin manifests and creator catalog
-        id: catalog
         env:
           GH_TOKEN: ${{ github.token }}
         run: python .github/check_catalog.py
@@ -33,15 +30,11 @@ jobs:
       - uses: actions/checkout@v6
       - name: Publish verified plugin snapshots and stable REA pointer
         env:
-          VERSION: ${{ needs.verify.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          GH_TOKEN="${{ github.token }}" python .github/check_catalog.py --refresh
-          git add -f -- plugins plugins.lock.json
-          for file in .agents/plugins/marketplace.json .claude-plugin/marketplace.json; do
-            jq --arg v "$VERSION" '(.plugins[] | select(.name == "rea").source.version) = $v' "$file" > "$RUNNER_TEMP/catalog.json"
-            cp "$RUNNER_TEMP/catalog.json" "$file"
-            git add "$file"
-          done
+          python .github/check_catalog.py --refresh
+          git add -f -- plugins plugins.lock.json .claude-plugin/marketplace.json
+          VERSION=$(jq -r '.rea.version' plugins.lock.json)
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -31,20 +31,14 @@
     {
       "name": "rea",
       "source": {
-        "source": "npm",
-        "package": "rea-agents",
-        "version": "7.2.0"
+        "source": "local",
+        "path": "./plugins/rea"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools",
-      "interface": {
-        "displayName": "REA",
-        "shortDescription": "Inspect binaries and trace runtime behavior",
-        "developerName": "morluto"
-      }
+      "category": "Developer Tools"
     },
     {
       "name": "content-studio",
@@ -57,24 +51,6 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Creativity"
-    },
-    {
-      "name": "brag",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/latent-spaces/brag.git",
-        "ref": "main"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Creativity",
-      "interface": {
-        "displayName": "Brag",
-        "shortDescription": "Turn a project into a launch video",
-        "developerName": "Latent Spaces"
-      }
     },
     {
       "name": "social-media-automation",

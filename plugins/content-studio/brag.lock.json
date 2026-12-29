@@ -1,0 +1,16 @@
+{
+  "commit": "51a7c5adb8d8dbd766882b12aa35dd167dfa358f",
+  "files": {
+    "licenses/brag.txt": "0fe6a519bfbed7b6872cd81c1316aac818975d14",
+    "skills/brag-slim/SKILL.md": "0fee3d544378332b5e3ca001dfd01910a1a93387",
+    "skills/brag/SKILL.md": "632b76b3005dba4f516418f4f3de5464d001ec02",
+    "skills/brag/references/audio.md": "d6a0759252de6077efdf0c45bacf70574cebf35d",
+    "skills/brag/references/step-1-inspect.md": "55d2dad77c93bc8b2b638a4bf41bb9275cc85c9d",
+    "skills/brag/references/step-2-plan.md": "f37df6f2a1de1d9d8b41080f1775cb3a53d40547",
+    "skills/brag/references/step-3-compose.md": "685a8311d3b52911bd9e4f7291cf7dc11f5b82f0",
+    "skills/brag/references/step-4-deliver.md": "81470d7882380b377ae563d2d1477372f2accc75",
+    "skills/brag/references/tones.md": "5d28b746cf3b50c0fcd261109eee7c69bd1dd444",
+    "skills/brag/slim.md": "0fee3d544378332b5e3ca001dfd01910a1a93387"
+  },
+  "repository": "latent-spaces/brag"
+}

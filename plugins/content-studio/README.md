@@ -1,9 +1,11 @@
 # ContentStudio
 
-Eight skills for making a product demo, explaining data in motion and preparing a cover. The plugin runs in your agent's existing production environment. It has no background service, account login or publishing credentials.
+Ten skills for making a product demo, explaining data in motion and preparing a cover. The plugin runs in your agent's existing production environment. It has no background service, account login or publishing credentials.
 
 | Task | Skill |
 | --- | --- |
+| Create a launch video with Hyperframes | [brag](skills/brag/SKILL.md) |
+| Make a video directly from a project or site | [brag-slim](skills/brag-slim/SKILL.md) |
 | Record a real product flow, plan cuts and inspect the final master | [cinematic-product-video](skills/cinematic-product-video/SKILL.md) |
 | Review permitted footage and export vertical clips | [highlight-review](skills/highlight-review/SKILL.md) |
 | Choose a strong frame and compare cover variants at feed size | [product-thumbnail](skills/product-thumbnail/SKILL.md) |
@@ -12,6 +14,10 @@ Eight skills for making a product demo, explaining data in motion and preparing 
 | Sequence numbers, icons and supporting text | [animated-infographic](skills/animated-infographic/SKILL.md) |
 | Animate comparisons and rankings from data | [chart-animation](skills/chart-animation/SKILL.md) |
 | Deliver an overlay with transparency | [lower-thirds](skills/lower-thirds/SKILL.md) |
+
+## Launch videos
+
+Use `/brag` or `/brag-slim` in ContentStudio. No separate Brag installation is required. Both skills come from [Shunit Haviv Hakimi at Latent Spaces](https://github.com/latent-spaces/brag). This edition omits the audio library, cue presets and analysis scripts. Videos default to silence. Provide your own audio or request an original soundtrack.
 
 ## Start a project
 
@@ -40,6 +46,6 @@ Follow [the handoff guide](skills/cinematic-product-video/handoff.md) to create 
 
 ## Maintain the package
 
-The **Refresh ContentStudio** workflow checks iArt every day at 05:17 UTC and on manual dispatch from main. It checks the source identity, MIT license and blob hashes, imports selected Markdown changes, increments the patch version across all five manifests and validates the package before pushing. Changes to scripts, templates, licensing or the file inventory stop the refresh for manual review. A commit outside the five skills does not cause a version bump.
+The **Refresh ContentStudio** workflow checks iArt and Brag every day at 05:17 UTC and on manual dispatch from main. It checks the source identity, MIT license and blob hashes, imports selected Markdown changes, increments the patch version across all five manifests and validates the package before pushing. Changes to iArt helpers, iArt templates, licensing or required file removals stop the refresh for review. Run `python scripts/sync_brag.py` for the [pinned Brag files](brag.lock.json).
 
 Run `python scripts/sync.py` with authenticated GitHub CLI access. Use `python scripts/check.py` with PyYAML and Node, `python scripts/test_handoff.py` and `python scripts/test_clip.py` with FFmpeg and FFprobe, `python tests/test_twitch_source.py` for acquisition checks, and `python scripts/check_portable.py` with jsonschema and network access. See [credits](ATTRIBUTION.md) and [pinned source files](upstream.json).

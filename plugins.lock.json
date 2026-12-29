@@ -1,4 +1,12 @@
 {
+  "rea": {
+    "repository": "morluto/rea",
+    "package": "rea-agents",
+    "version": "7.2.0",
+    "integrity": "sha512-cI5q3PhNHIhvpKtY3tqkIDcdfo79S2gcM3xtzzkkz1YYqEyfk7uvu20niLCqvMqyS4Eel03cEfxzg3xj8Ku4pg==",
+    "sha256": "52a41861258e77192640a462f8b3f9f2017873081aad175e72ce42941fb365dd",
+    "executables": []
+  },
   "webdesign": {
     "repository": "Tapuz97/webdesign-plugin",
     "commit": "a9c9d1ff57771701ece8e67cb4641ef7a7c97ef4",
@@ -17,9 +25,9 @@
   },
   "content-studio": {
     "repository": "Tapuz97/content-studio-plugin",
-    "commit": "719848ab05fcc0a402cba4a66c3e08c0d2d7e0b6",
-    "version": "0.1.1",
-    "sha256": "5843adb8961b08c291fd29e2d7bd244711f409667a377efe5b7bcc0d0b45b600",
+    "commit": "fb961ac86cdc91a7c354fbc832bd9d7b5a9bd2e5",
+    "version": "0.2.0",
+    "sha256": "ae84bb1ddf7b809d91d6701a25724c87567a1aaf2eacd4841f3aa017700bc405",
     "executables": [
       "skills/animated-infographic/scripts/contact-sheet.sh",
       "skills/animated-infographic/scripts/probe-mp4.sh",

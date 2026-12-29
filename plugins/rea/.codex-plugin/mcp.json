@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package=rea-agents@7.2.0",
+        "rea",
+        "mcp"
+      ],
+      "cwd": ".",
+      "startup_timeout_sec": 180
+    }
+  }
+}

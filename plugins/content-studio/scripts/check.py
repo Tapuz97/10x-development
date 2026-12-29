@@ -1,11 +1,13 @@
 """Validate metadata, source provenance and portable skill layout."""
 import ast
+import sync_brag
 from pathlib import Path
 import re
 import subprocess
 import yaml
 from sync import MANIFESTS, REPO, SKILLS, LICENSE, LOCK, read, git_id
 
+sync_brag.check()
 base = read('plugin.json')
 assert base['name'] == 'content-studio'
 assert re.fullmatch(r'\d+\.\d+\.\d+', base['version'])
@@ -22,7 +24,7 @@ assert lock['repository'] == REPO
 assert re.fullmatch('[a-f0-9]{40}',lock['commit'])
 assert lock['files']['licenses/iart-ai.txt'] == LICENSE
 assert {path.name for path in Path('skills').iterdir()} == set(SKILLS) | {
-    'cinematic-product-video','product-thumbnail','highlight-review'}
+    'cinematic-product-video','product-thumbnail','highlight-review','brag','brag-slim'}
 for skill in Path('skills').iterdir():
     start, header, body = (skill/'SKILL.md').read_text(encoding='utf8').split('---',2)
     meta = yaml.safe_load(header)
@@ -38,4 +40,4 @@ for skill in Path('skills').iterdir():
             ast.parse(file.read_text(encoding='utf8'))
 for name, oid in lock['files'].items():
     assert git_id(Path(name).read_bytes()) == oid, name
-print('ContentStudio',base['version'],'passed all eight skill checks')
+print('ContentStudio',base['version'],'passed all ten skill checks')

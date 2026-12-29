@@ -10,8 +10,7 @@ A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This r
 | --- | --- | --- |
 | <img src="assets/webdesign.svg" width="44" alt=""><br>[WebDesign](https://github.com/Tapuz97/webdesign-plugin) | [MotionSites](https://motionsites.ai/skills), [Unslop](https://github.com/heydamir/unslop), [shadcn](https://github.com/shadcn-ui/ui), [Shadcn Space](https://github.com/shadcnspace/shadcnspace-mcp) | Build responsive websites with shadcn components, add scroll animations and refine existing layouts. |
 | <img src="assets/browser-automation.svg" width="44" alt=""><br>[Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors. |
-| <img src="assets/content-studio.svg" width="44" alt=""><br>[ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97 and [iArt](https://github.com/iart-ai/motion-skills) | Create product videos, short clips, animated charts and thumbnails. Export a draft for review or scheduling. |
-| <img src="https://raw.githubusercontent.com/latent-spaces/brag/51a7c5adb8d8dbd766882b12aa35dd167dfa358f/docs/assets/favicon.svg" width="44" alt=""><br>[Brag](https://github.com/latent-spaces/brag) | [Shunit Haviv Hakimi](https://github.com/shunithaviv) · Latent Spaces | Turn a project into a short launch video with /brag, or use /brag-slim for a quicker edit. |
+| <img src="assets/content-studio.svg" width="44" alt=""><br>[ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97, [Shunit Haviv Hakimi / Latent Spaces](https://github.com/latent-spaces/brag) and [iArt](https://github.com/iart-ai/motion-skills) | Create product videos, clips, animated charts and thumbnails. Make launch videos with Brag or Brag Slim. |
 | <img src="assets/social-media-automation.svg" width="44" alt=""><br>[Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected. |
 | <img src="assets/rea.svg" width="44" alt=""><br>[REA](https://github.com/morluto/rea) | [morluto's official npm package](https://www.npmjs.com/package/rea-agents) | Inspect compiled programs and trace how they behave at runtime with reverse engineering tools from morluto. |
 | <img src="assets/blender-engineering.svg" width="44" alt=""><br>[Blender Engineering](https://github.com/Tapuz97/blender-engineering-plugin) | Tapuz97 | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
@@ -20,7 +19,7 @@ A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This r
 
 ### Content creation
 
-Use **ContentStudio** for clips, charts and thumbnails. Install **Brag** separately for project launch videos. Both Brag skills come from the [original plugin](https://github.com/latent-spaces/brag). Keep the [creator’s music and sound credits](https://github.com/latent-spaces/brag#credits) with any output that uses those assets.
+**ContentStudio** includes `brag` and `brag-slim` by [Shunit Haviv Hakimi / Latent Spaces](https://github.com/latent-spaces/brag). Install ContentStudio once for both skills. This edition omits the upstream sound library and defaults to silent video. If you already installed standalone Brag, disable it to avoid duplicate skills.
 
 ## Installation
 
@@ -31,7 +30,6 @@ Choose your client below. The examples install **WebDesign**. To install another
 | `webdesign` | Available | Available |
 | `browser-automation` | Available | Available |
 | `content-studio` | Available | Available |
-| `brag` | Available | Available |
 | `social-media-automation` | Available | Available |
 | `blender-engineering` | Available | Available |
 | `makerworld` | Available | Available |
@@ -78,13 +76,13 @@ The [Copilot CLI catalog](.github/plugin/marketplace.json) includes Git-backed p
 
 ### Cursor
 
-Use an individual repository with a `.cursor-plugin/plugin.json` manifest. Clone it into Cursor’s local plugin directory from PowerShell, Bash or Zsh.
+Use an individual repository with a `.cursor-plugin/plugin.json` manifest. Clone it into Cursorג€™s local plugin directory from PowerShell, Bash or Zsh.
 
 ```sh
 git clone https://github.com/Tapuz97/webdesign-plugin.git "$HOME/.cursor/plugins/local/webdesign"
 ```
 
-Run **Developer: Reload Window** from the Command Palette, then check **Customize → Plugins**. [Cursor plugins](https://cursor.com/docs/plugins)
+Run **Developer: Reload Window** from the Command Palette, then check **Customize ג†’ Plugins**. [Cursor plugins](https://cursor.com/docs/plugins)
 
 ### Gemini CLI
 
@@ -102,24 +100,15 @@ git clone https://github.com/Tapuz97/marketplace-automation.git
 gemini extensions install ./marketplace-automation/plugins/marketplace-automation
 ```
 
-For Brag in Cursor or Gemini CLI, use the creator’s [skills installer](https://github.com/latent-spaces/brag#readme) from your project directory.
-
-```sh
-npx skills add https://github.com/latent-spaces/brag --skill brag
-npx skills add https://github.com/latent-spaces/brag --skill brag-slim
-```
-
-For REA, follow [morluto’s instructions](https://github.com/morluto/rea). [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
+For REA, follow [morlutoג€™s instructions](https://github.com/morluto/rea). [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
 
 ## Updates and attribution
 
 Codex and ChatGPT desktop read the seven Tapuz97 plugins from [generated packages](plugins). This makes the artwork and descriptions available before installation. Edit the linked source repositories. The [lock file](plugins.lock.json) records each version, commit, executable path and package digest. Every six hours and on manual dispatch, CI rebuilds packages from public `main` commits, verifies metadata and icons, and publishes changes together. Run `python .github/check_catalog.py --refresh` from a clean checkout with GitHub CLI authenticated to reproduce the refresh.
 
-Claude Code and Copilot keep their Git pointers. Brag stays on the creator’s Git repository with its licensed media, and REA keeps its npm installation. Codex may show generic icons for these two remote entries before installation.
+Claude Code and Copilot keep their Git pointers. ContentStudio checks the original Brag project during its own refresh. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) validates the seven projects and monitors their update workflows.
 
-The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) compares the five host manifests in each Tapuz97 project and monitors those seven dependency refreshes. For Brag it checks the creator’s repository identity, the three published manifests and both skill paths. The run log records the version and commit checked for each plugin.
-
-REA stays on [morluto’s npm package](https://www.npmjs.com/package/rea-agents). Every six hours the workflow compares the stable npm release with [GitHub Releases](https://github.com/morluto/rea/releases), verifies the package integrity and checks both bundled manifests before updating the two npm pointers. If the sources disagree, the workflow fails and keeps the existing version. The REA artwork here belongs to this catalog. The creator supplies the installed plugin and its icon.
+REA is maintained by [morluto](https://github.com/morluto/rea). CI matches the stable [npm release](https://www.npmjs.com/package/rea-agents) to GitHub Releases and verifies the archive integrity, license and plugin manifests. Claude installs the npm package directly. Codex lists a local package with the creatorג€™s skill documentation and the catalogג€™s REA icon. On first use, `npx` needs network access to load the matching version of the official runtime. Check the supported Node versions with `npm view rea-agents engines`.
 
 Run `codex plugin marketplace upgrade 10x-development` to refresh the catalog snapshot. Installed plugins have a separate update lifecycle. For a plugin issue, use the linked plugin repository. For a broken pointer, open an issue here.
 
