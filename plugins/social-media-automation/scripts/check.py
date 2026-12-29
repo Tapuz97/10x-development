@@ -8,6 +8,9 @@ import sys
 import tempfile
 import yaml
 from hosts import NAME, build
+import sync_tzdata
+
+sync_tzdata.check()
 
 root = Path.cwd()
 version = json.loads(Path('plugin.json').read_bytes())['version']

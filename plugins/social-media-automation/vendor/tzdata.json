@@ -1,0 +1,12 @@
+{
+  "package": "tzdata",
+  "version": "2026.6",
+  "source": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+  "wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+  "zones": 598,
+  "archive_sha256": "2573e60d502731c43b940872e3dbc33623232ecfa09d2ce312bf49a6676c3496",
+  "licenses": {
+    "tzdata-LICENSE.txt": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+    "Apache-2.0.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}

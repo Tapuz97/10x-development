@@ -1,7 +1,7 @@
 {
   "name": "social-media-automation",
   "description": "Plan campaigns, review local posts, export a calendar and analyze performance. Optionally hand approved posts to a connected Buffer scheduler.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpServers": {
     "social-media-automation": {
       "command": "python3",

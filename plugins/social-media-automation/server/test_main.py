@@ -155,11 +155,15 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             main.scheduled('2026-12-30T12:30','+14:45')
 
+    def test_bundled_jerusalem(self):
+        winter = self.draft(publish_at='2026-01-15T12:00', timezone='Asia/Jerusalem')
+        summer = self.draft(caption='Summer', publish_at='2026-07-15T12:00', timezone='Asia/Jerusalem')
+        self.assertEqual(winter['publish_at_utc'], '2026-01-15T10:00:00Z')
+        self.assertEqual(summer['publish_at_utc'], '2026-07-15T09:00:00Z')
+        with self.assertRaises(ValueError):
+            self.draft(caption='Invalid', timezone='Invalid/Zone')
+
     def test_dst(self):
-        try:
-            main.ZoneInfo('America/New_York')
-        except main.ZoneInfoNotFoundError:
-            self.skipTest('No local IANA database')
         for s in ('2026-03-08T02:30','2026-11-01T01:30'):
             with self.assertRaises(ValueError):
                 main.scheduled(s,'America/New_York')

@@ -11,7 +11,9 @@ from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from functools import lru_cache
+from zipfile import ZipFile
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = json.loads((ROOT/'plugin.json').read_text(encoding='utf-8-sig'))['version']
@@ -52,7 +54,7 @@ TOOLS = [
          dict(platform=PLATFORM, account=text(120, 'Account label only, no secrets'), caption=text(10000),
               media_path=text(4096, 'Absolute path to a local video or image'),
               publish_at=text(40, 'ISO local date and time, e.g. 2026-12-29T09:30. Include offset to disambiguate DST.'),
-              timezone=text(100, 'UTC, fixed +HH:MM or -HH:MM, or an installed IANA zone'),
+              timezone=text(100, 'UTC, fixed +HH:MM or -HH:MM, or an IANA zone such as Asia/Jerusalem'),
               rights_reference=text(1000, 'Record the source or permission to use this media'))),
     tool('review_post', 'Only on explicit user instruction, approve or reject a pending local draft. Reject can also withdraw approval.',
          dict(post_id=POST, decision=text(7, values=['approve', 'reject']), note=text(1000)), ('note',)),
@@ -136,6 +138,16 @@ def now():
     return stamp(datetime.now(UTC))
 
 
+@lru_cache(maxsize=128)
+def named_zone(zone):
+    """Use the same bundled IANA rules on every host without installing packages."""
+    try:
+        with ZipFile(ROOT / 'vendor' / 'tzdata.zip') as archive, archive.open(zone) as data:
+            return ZoneInfo.from_file(data, key=zone)
+    except KeyError:
+        raise ValueError('Unknown IANA zone. Use Asia/Jerusalem, UTC or a fixed offset such as +02:00.') from None
+
+
 def scheduled(value, zone):
     if not re.fullmatch(r'\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d)?(?:Z|[+-]\d\d:\d\d)?', value):
         raise ValueError('Use ISO date and time with minute or second precision')
@@ -145,10 +157,7 @@ def scheduled(value, zone):
     elif re.fullmatch(r'[+-](?:0\d|1[0-3]):[0-5]\d|[+-]14:00', zone):
         tz = timezone(timedelta(minutes=(int(zone[1:3])*60 + int(zone[4:])) * (-1 if zone[0]=='-' else 1)))
     else:
-        try:
-            tz = ZoneInfo(zone)
-        except (ZoneInfoNotFoundError, ValueError):
-            raise ValueError('Unknown or unavailable time zone. Use UTC or a fixed offset such as +02:00.') from None
+        tz = named_zone(zone)
     naive = dt.replace(tzinfo=None)
     instants = set()
     for fold in (0,1):

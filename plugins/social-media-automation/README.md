@@ -4,7 +4,7 @@ Prepare and review a campaign across YouTube, Instagram, TikTok, Facebook, Linke
 
 ## Start with a draft
 
-Install from [10x-development](https://github.com/Tapuz97/10x-development) or use the repository directly in a client that accepts plugins. The launch command requires Python 3.10+ available as `python3`. The server uses the standard library. For named time zones on Windows, install the optional `tzdata` package or specify a fixed offset for each date. All clients on the same OS account share the queue by default.
+Install from [10x-development](https://github.com/Tapuz97/10x-development) or use the repository directly in a client that accepts plugins. The launch command requires Python 3.10+ available as `python3`. The server uses the Python standard library and bundled IANA time zone rules. Named zones such as `Asia/Jerusalem` work offline on Windows, macOS and Linux without a separate pip install. All clients on the same OS account share the queue by default.
 
 > Use the handoff file from ContentStudio to prepare an Instagram Reel and a YouTube Short for next Tuesday at 18:00 in my time zone. Show both captions and a preview. Keep them pending.
 
@@ -42,5 +42,7 @@ Portable Agent Plugins and Codex manifests target ChatGPT desktop with local plu
 ## Attribution and maintenance
 
 [Pedrambuilds' YouTube Agent Skill](https://github.com/pedrambuilds/youtube-agent-skill) supplies three MIT-licensed editorial skills, adapted for portable file paths and user-provided channel context. Each includes its original license. [Source revisions](upstream.json) and [daily checks](.github/workflows/refresh.yml) track these files. License changes and unexpected source files require review. Upstream Python is syntax-checked without running it during refresh. The queue, dashboard and delivery workflows are independent of Buffer and the social platforms.
+
+[Python tzdata](https://github.com/python/tzdata) supplies the time zone database. The daily refresh matches the PyPI release with the official Git tag and verifies the wheel SHA-256. It repackages only TZif records into a data-only ZIP and preserves the [copyright notice](vendor/tzdata-LICENSE.txt) and [Apache 2.0 license](vendor/Apache-2.0.txt). The [dependency lock](vendor/tzdata.json) records the exact version and hashes. Run `python scripts/sync_tzdata.py` with authenticated GitHub CLI to refresh it.
 
 Run `python -B -m unittest discover -s server -v` for offline tests. Run `python scripts/check.py` with PyYAML and `python scripts/check_portable.py` with jsonschema for package validation. The latter downloads public manifest schemas. Run `python scripts/hosts.py --write` to regenerate adapters.

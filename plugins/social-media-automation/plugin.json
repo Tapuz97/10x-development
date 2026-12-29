@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "social-media-automation",
   "description": "Plan campaigns, review local posts, export a calendar and analyze performance. Optionally hand approved posts to a connected Buffer scheduler.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Tapuz97"
   },

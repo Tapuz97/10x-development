@@ -16,9 +16,9 @@
   },
   "browser-automation": {
     "repository": "Tapuz97/browser-automation-plugin",
-    "commit": "139543a52b0d95ec3828971d6c0ae4dd3773650e",
-    "version": "0.2.1",
-    "sha256": "c1070f2ed206d06cbeaed4d8ad7c27cdc649f1ea7d779c44695f42e3b5b7c827",
+    "commit": "f6da06bae6a618cdf5e6049c230853714f243f3d",
+    "version": "0.2.2",
+    "sha256": "a3141da27c368290f98f71df059d5d03b2bfa635bce6cb7d31adab72230981a4",
     "executables": [
       "skills/playwright/scripts/playwright_cli.sh"
     ]
@@ -45,9 +45,9 @@
   },
   "social-media-automation": {
     "repository": "Tapuz97/social-media-automation-plugin",
-    "commit": "13c6161aa6cfbb87897ab57e764b6efae228f477",
-    "version": "0.1.1",
-    "sha256": "a3e33ad35c618f67ea1801ab9c451cc312eff730397f50f1dd7627da593c2e76",
+    "commit": "9e85af9f49bf088a0ef580efcf3971f0bea4eb54",
+    "version": "0.1.2",
+    "sha256": "2630b61fca82bd1f1ca0f4faf09bed5130659be6c72bba9ed8520224d42058a1",
     "executables": []
   },
   "blender-engineering": {
