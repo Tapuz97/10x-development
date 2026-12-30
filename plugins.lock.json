@@ -52,9 +52,9 @@
   },
   "blender-engineering": {
     "repository": "Tapuz97/blender-engineering-plugin",
-    "commit": "095fc4ecbf2c00f16c67689025e172aa2ae9d30c",
-    "version": "0.8.1",
-    "sha256": "ed675ac39074db321f0c7298acc40b12b7fb5072fc4b0fa2ec22887412940228",
+    "commit": "a36a0ef0dd3e13fe39dd2b2f68eb45dabbc9929f",
+    "version": "0.8.2",
+    "sha256": "0128e98389489eb3d54567524b78656f51272eca5da91f41755d7974db9da92c",
     "executables": []
   },
   "makerworld": {
