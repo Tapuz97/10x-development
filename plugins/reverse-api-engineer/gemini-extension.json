@@ -1,0 +1,5 @@
+{
+  "name": "reverse-api-engineer",
+  "version": "0.20.0",
+  "description": "Generate typed API clients from browser workflows on websites you own or have permission to test."
+}

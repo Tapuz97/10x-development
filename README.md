@@ -12,6 +12,7 @@ A public plugin catalog curated by [Tapuz97](https://github.com/Tapuz97). This r
 | <img src="assets/browser-automation.svg" width="44" alt=""><br>[Browser Automation](https://github.com/Tapuz97/browser-automation-plugin) | [OpenAI's Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright), [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) and [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors. |
 | <img src="assets/content-studio.svg" width="44" alt=""><br>[ContentStudio](https://github.com/Tapuz97/content-studio-plugin) | Tapuz97, [Shunit Haviv Hakimi / Latent Spaces](https://github.com/latent-spaces/brag) and [iArt](https://github.com/iart-ai/motion-skills) | Create product videos, clips, animated charts and thumbnails. Make launch videos with Brag or Brag Slim. |
 | <img src="assets/social-media-automation.svg" width="44" alt=""><br>[Social Media Automation](https://github.com/Tapuz97/social-media-automation-plugin) | Tapuz97 and [Pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill) | Plan campaigns, review posts and track performance. Send approved posts to Buffer for scheduling when connected. |
+| <img src="assets/reverse-api-engineer.svg" width="44" alt=""><br>[Reverse API Engineer](https://github.com/kalil0321/reverse-api-engineer) | [kalil0321](https://github.com/kalil0321) | Generate typed API clients from browser workflows on websites you own or have permission to test. |
 | <img src="assets/rea.svg" width="44" alt=""><br>[REA](https://github.com/morluto/rea) | [morluto's official npm package](https://www.npmjs.com/package/rea-agents) | Inspect compiled programs and trace how they behave at runtime with reverse engineering tools from morluto. |
 | <img src="assets/blender-engineering.svg" width="44" alt=""><br>[Blender Engineering](https://github.com/Tapuz97/blender-engineering-plugin) | Tapuz97 | Model mechanical parts in Blender, check assembly fit and verify dimensions before 3D printing. |
 | <img src="assets/makerworld.svg" width="44" alt=""><br>[MakerWorld Studio](https://github.com/Tapuz97/makerworld-studio) | Tapuz97 | Prepare print photos, covers, listings and OpenSCAD apps for MakerWorld. Save a draft or publish a verified release on request. |
@@ -34,7 +35,10 @@ Choose your client below. The examples install **WebDesign**. To install another
 | `blender-engineering` | Available | Available |
 | `makerworld` | Available | Available |
 | `marketplace-automation` | Available | Available |
+| `reverse-api-engineer` | Available | Available |
 | `rea` | Requires npm support | See [creator instructions](https://github.com/morluto/rea) |
+
+**Reverse API Engineer** is a standalone skill. It requires Python 3.11+ and the [creator’s CLI](https://github.com/kalil0321/reverse-api-engineer#readme), installed separately. Use only authorized workflows. Keep captured requests and session data private.
 
 For Blender Engineering, install Blender and the Blender Lab extension. For MakerWorld Studio, follow the [dependency and browser setup](https://github.com/Tapuz97/makerworld-studio#install-and-test). Marketplace Automation requires Python and uv. Signing in to a seller account is only needed for account-specific work.
 
@@ -72,7 +76,7 @@ copilot plugin install webdesign@10x-development
 copilot plugin list
 ```
 
-The [Copilot CLI catalog](.github/plugin/marketplace.json) includes Git-backed plugins only. [Copilot plugin commands](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
+The [Copilot CLI catalog](.github/plugin/marketplace.json) includes the Git-backed entries and the bundled Reverse API Engineer skill. [Copilot plugin commands](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
 
 ### Cursor
 
@@ -107,6 +111,8 @@ For REA, follow [morlutoג€™s instructions](https://github.com/morluto/rea).
 Codex and ChatGPT desktop read the seven Tapuz97 plugins from [generated packages](plugins). This makes the artwork and descriptions available before installation. Edit the linked source repositories. The [lock file](plugins.lock.json) records each version, commit, executable path and package digest. Every six hours and on manual dispatch, CI rebuilds packages from public `main` commits, verifies metadata and icons, and publishes changes together. Run `python .github/check_catalog.py --refresh` from a clean checkout with GitHub CLI authenticated to reproduce the refresh.
 
 Claude Code and Copilot keep their Git pointers. ContentStudio checks the original Brag project during its own refresh. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) validates the seven projects and monitors their update workflows.
+
+[Reverse API Engineer](plugins/reverse-api-engineer) follows kalil0321’s stable releases every six hours. The catalog checks GitHub ownership, the release tag, the matching PyPI version, the MIT license and the upstream skill files. It packages the original Markdown with the marketplace logo and host manifests. CLI updates are separate.
 
 REA is maintained by [morluto](https://github.com/morluto/rea). CI matches the stable [npm release](https://www.npmjs.com/package/rea-agents) to GitHub Releases and verifies the archive integrity, license and plugin manifests. Claude installs the npm package directly. Codex lists a local package with the creatorג€™s skill documentation and the catalogג€™s REA icon. On first use, `npx` needs network access to load the matching version of the official runtime. Check the supported Node versions with `npm view rea-agents engines`.
 

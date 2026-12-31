@@ -1,5 +1,6 @@
 """Validate catalog pointers against public main branches and published REA releases."""
 import sys
+import rae
 from distribute import distribute
 import base64
 import hashlib
@@ -77,7 +78,7 @@ def check_rea(source, refresh):
 
 
 def main():
-    names = set(PROJECTS) | {'rea'}
+    names = set(PROJECTS) | {'rea', rae.NAME}
     codex = catalog('.agents/plugins/marketplace.json', names)
     claude = catalog('.claude-plugin/marketplace.json', names)
     copilot = catalog('.github/plugin/marketplace.json', names - {'rea'})
@@ -88,6 +89,7 @@ def main():
         icon = f'assets/{name}.svg'
         assert icon in readme and Path(icon).is_file(), name
     assert codex['rea']['source'] == dict(source='local', path='./plugins/rea')
+    rae.check_entries(codex, claude, copilot)
     sources = {}
     for name, slug in PROJECTS.items():
         repo = 'Tapuz97/' + slug
@@ -113,7 +115,7 @@ def main():
         print(name, v, sha, flush=True)
     refresh = '--refresh' in sys.argv
     rea = check_rea(claude['rea']['source'], refresh)
-    distribute(sources, refresh, rea)
+    distribute(sources, refresh, rea, api, version)
     if refresh and rea[0] != claude['rea']['source']['version']:
         path = Path('.claude-plugin/marketplace.json')
         doc = json.loads(path.read_bytes())

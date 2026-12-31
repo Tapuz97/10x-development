@@ -1,4 +1,11 @@
 {
+  "reverse-api-engineer": {
+    "repository": "kalil0321/reverse-api-engineer",
+    "commit": "5fe13910e44869337bb357b6846c98ee2af503f5",
+    "version": "0.20.0",
+    "sha256": "e839856b5ec2e68f9c4d431e4ace1b9396a8a5533025d74b6f324b728dcdac2b",
+    "executables": []
+  },
   "rea": {
     "repository": "morluto/rea",
     "package": "rea-agents",

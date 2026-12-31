@@ -23,6 +23,11 @@
       "description": "Use Playwright to test workflows in Chrome, capture screenshots and diagnose browser errors."
     },
     {
+      "name": "reverse-api-engineer",
+      "source": "./plugins/reverse-api-engineer",
+      "description": "Generate typed API clients from browser workflows on websites you own or have permission to test."
+    },
+    {
       "name": "rea",
       "source": {
         "source": "npm",

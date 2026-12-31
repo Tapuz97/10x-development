@@ -1,5 +1,6 @@
 """Create deterministic Codex distributions from verified public commits, without running plugin code."""
 import hashlib
+import rae
 import io
 import json
 import os
@@ -108,11 +109,12 @@ def stage_rea(rea, dest):
                 integrity=integrity, sha256=digest, executables=[])
 
 
-def distribute(sources, refresh, rea):
+def distribute(sources, refresh, rea, api, parse_version):
     previous = json.loads(LOCK.read_bytes()) if LOCK.exists() else {}
     result = {}
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
+        result[rae.NAME] = rae.stage(root / rae.NAME, previous.get(rae.NAME, {}), refresh, api, parse_version, files)
         result["rea"] = stage_rea(rea, root / "rea")
         if previous.get("rea", {}).get("version") == rea[0]:
             assert previous["rea"]["integrity"] == rea[1], "Changed npm archive for locked REA release"

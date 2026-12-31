@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reverse-api-engineer",
+  "version": "0.20.0",
+  "description": "Generate typed API clients from browser workflows on websites you own or have permission to test.",
+  "author": {
+    "name": "kalil0321",
+    "url": "https://github.com/kalil0321"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Reverse API Engineer",
+        "shortDescription": "Build typed API clients",
+        "longDescription": "Generate typed API clients from browser workflows on websites you own or have permission to test.",
+        "developerName": "kalil0321",
+        "category": "Developer Tools",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "Plan an API client for my own web app using an authorized test workflow."
+        ]
+      }
+    }
+  }
+}
