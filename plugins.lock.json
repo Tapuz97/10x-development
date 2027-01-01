@@ -1,10 +1,12 @@
 {
   "reverse-api-engineer": {
     "repository": "kalil0321/reverse-api-engineer",
-    "commit": "5fe13910e44869337bb357b6846c98ee2af503f5",
-    "version": "0.20.0",
-    "sha256": "e839856b5ec2e68f9c4d431e4ace1b9396a8a5533025d74b6f324b728dcdac2b",
-    "executables": []
+    "commit": "36cc4d4394fd6572b2ea5d6cf6bc339ce8c94b63",
+    "version": "0.21.0",
+    "sha256": "f2de0ab4836e4fb839cfb4d9f32315d8c22bd9d921b617bc9ef985220e2e55f3",
+    "executables": [],
+    "wheelSha256": "592e3b00a452170537b1134285b858cadf1bc5ecb79c245d868fc2d1651851ed",
+    "requirementsSha256": "b7a964672f94e486956dcf6b5a18c61ef9d4edfb0206ccb18abee250ee7ccec2"
   },
   "rea": {
     "repository": "morluto/rea",

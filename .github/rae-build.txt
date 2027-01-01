@@ -1,0 +1,2 @@
+# The catalog jobs export the creator's lockfile on Linux x86-64.
+uv==0.12.17 --hash=sha256:9e25bb39e1674799c408345a6397ebc2c7c719d498be0ce9d935466d36ceacf5

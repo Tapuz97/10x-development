@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reverse-api-engineer",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Generate typed API clients from browser workflows on websites you own or have permission to test.",
   "author": {
     "name": "kalil0321",

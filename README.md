@@ -38,7 +38,9 @@ Choose your client below. The examples install **WebDesign**. To install another
 | `reverse-api-engineer` | Available | Available |
 | `rea` | Requires npm support | See [creator instructions](https://github.com/morluto/rea) |
 
-**Reverse API Engineer** is a standalone skill. It requires Python 3.11+ and the [creator’s CLI](https://github.com/kalil0321/reverse-api-engineer#readme), installed separately. Use only authorized workflows. Keep captured requests and session data private.
+**Reverse API Engineer** includes [kalil0321’s CLI](https://github.com/kalil0321/reverse-api-engineer#readme). Install `reverse-api-engineer` from this marketplace and use `@reverse-api-engineer`. The skill runs the bundled command with Python 3.11+ and uv or pip. First use needs internet access to download pinned dependencies. Each release uses a private environment under the user cache, shared across projects. The launcher leaves the system PATH and project environments unchanged.
+
+Agent mode also needs Node.js 20.19+ with npx and access to a model provider. Optional SDKs and browsers require separate setup. Use only authorized workflows and keep captured requests and session data private. The separate `rea` plugin uses morluto’s npm package.
 
 For Blender Engineering, install Blender and the Blender Lab extension. For MakerWorld Studio, follow the [dependency and browser setup](https://github.com/Tapuz97/makerworld-studio#install-and-test). Marketplace Automation requires Python and uv. Signing in to a seller account is only needed for account-specific work.
 
@@ -112,7 +114,7 @@ Codex and ChatGPT desktop read the seven Tapuz97 plugins from [generated package
 
 Claude Code and Copilot keep their Git pointers. ContentStudio checks the original Brag project during its own refresh. The [catalog workflow](https://github.com/Tapuz97/10x-development/actions/workflows/catalog.yml) validates the seven projects and monitors their update workflows.
 
-[Reverse API Engineer](plugins/reverse-api-engineer) follows kalil0321’s stable releases every six hours. The catalog checks GitHub ownership, the release tag, the matching PyPI version, the MIT license and the upstream skill files. It packages the original Markdown with the marketplace logo and host manifests. CLI updates are separate.
+[Reverse API Engineer](plugins/reverse-api-engineer) follows kalil0321’s stable releases every six hours. The catalog checks ownership, the release tag, the MIT license and the upstream skill. It matches the PyPI wheel to the GitHub release checksum and tagged source, then exports hashed dependencies from the creator’s lockfile. The marketplace adapts the skill’s setup and command examples to use the bundled launcher. CI tests startup and reuse in two clean projects before publishing the matching package digest.
 
 REA is maintained by [morluto](https://github.com/morluto/rea). CI matches the stable [npm release](https://www.npmjs.com/package/rea-agents) to GitHub Releases and verifies the archive integrity, license and plugin manifests. Claude installs the npm package directly. Codex lists a local package with the creatorג€™s skill documentation and the catalogג€™s REA icon. On first use, `npx` needs network access to load the matching version of the official runtime. Check the supported Node versions with `npm view rea-agents engines`.
 

@@ -21,8 +21,8 @@ Captchas, 2FA, device checks and aggressive bot detection can stop agent mode. D
 Then pick the run up from your side:
 
 ```bash
-reverse-api-engineer list --mode manual -n 5 --json
-reverse-api-engineer engineer <run_id> -p "<refinements>" --json
+python -I "<skill-dir>/scripts/rae.py" list --mode manual -n 5 --json
+python -I "<skill-dir>/scripts/rae.py" engineer <run_id> -p "<refinements>" --json
 ```
 
 ## Good capture goals

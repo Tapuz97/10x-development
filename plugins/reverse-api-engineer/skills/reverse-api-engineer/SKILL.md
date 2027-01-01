@@ -7,32 +7,33 @@ description: Reverse engineer a website's private HTTP API into a typed, runnabl
 
 `reverse-api-engineer` (rae) drives a browser through a task, reads the requests the website makes, and turns them into an API client. The `chrome-mcp` provider works in the user's own Chrome, so their logins carry over. The `auto` provider (Playwright) uses a separate browser and records a HAR file, which lets a run be re-engineered later without browsing again. Which one runs depends on the user's config and rae version; step 3 shows how to check.
 
-This skill only supplies instructions. It drives the CLI through its scripted, JSON-emitting commands.
+## 1. Use the marketplace CLI
 
-## 1. Check the install
+10x-development includes kalil0321's CLI 0.21.0. Resolve `<skill-dir>` to the absolute directory
+containing this SKILL.md. Use [the launcher](scripts/rae.py) from that location for every command.
+Keep the working directory unchanged. Use Python 3.11+ (`python3` where needed).
 
-```bash
-reverse-api-engineer --version
+```sh
+python -I "<skill-dir>/scripts/rae.py" --version
 ```
 
-If the command is missing, ask the user before installing anything, then:
-
-```bash
-uv tool install reverse-api-engineer   # or: pipx install reverse-api-engineer
-```
+First use downloads the pinned Python dependencies into a private user cache using uv or pip.
+Respect host approval prompts. A missing global command is expected. If the launcher is missing,
+report the incomplete marketplace install and ask before installing anything else. Keep the CLI
+out of the project and global Python environment. Ask before adding optional software.
 
 Agent mode also needs Node.js 20.19+ on `PATH` (it launches browser tooling through `npx`). See [setup and configuration](references/setup.md) for model access and settings.
 
 ## 2. Reuse an earlier capture when one exists
 
 ```bash
-reverse-api-engineer list --search "<site or task>" --json
+python -I "<skill-dir>/scripts/rae.py" list --search "<site or task>" --json
 ```
 
 `list` also includes failed and interrupted attempts, so check a candidate before reusing it:
 
 ```bash
-reverse-api-engineer show <run_id> --json
+python -I "<skill-dir>/scripts/rae.py" show <run_id> --json
 ```
 
 - `file_count > 0` means a client was generated: verify it in step 5 and reuse it if it covers the task.
@@ -42,7 +43,7 @@ reverse-api-engineer show <run_id> --json
 ## 3. Preflight
 
 ```bash
-reverse-api-engineer agent -p "<goal>" -u "<start url>" --dry-run
+python -I "<skill-dir>/scripts/rae.py" agent -p "<goal>" -u "<start url>" --dry-run
 ```
 
 This validates the prompt, URL, config and environment without opening a browser. Fix every `error` check before running. A `warn` on the API key is fine when the SDK authenticates another way (for example a logged-in Claude Code).
@@ -62,7 +63,7 @@ Write the goal as the data the user wants, not the clicks: "fetch open roles wit
 A run takes several minutes, often longer than a shell tool's default timeout. Start it in the background from the outset, with your shell tool's background option when it has one, or with `&`:
 
 ```bash
-reverse-api-engineer agent -p "<goal>" -u "<start url>" --json-stream > rae-run.ndjson 2> rae-run.log &
+python -I "<skill-dir>/scripts/rae.py" agent -p "<goal>" -u "<start url>" --json-stream > rae-run.ndjson 2> rae-run.log &
 echo $! > rae-run.pid
 ```
 
@@ -97,8 +98,8 @@ Exit codes: `0` success, `1` capture or engineering failed, `2` misuse.
 Read the generated client and its `README.md` before running anything: it is model-written code. Then run it:
 
 ```bash
-reverse-api-engineer run <run_id> --ls                       # list generated files
-reverse-api-engineer run <run_id> --file <client file> --json -- <script args>
+python -I "<skill-dir>/scripts/rae.py" run <run_id> --ls                       # list generated files
+python -I "<skill-dir>/scripts/rae.py" run <run_id> --file <client file> --json -- <script args>
 ```
 
 `--auto-install` installs missing dependencies without prompting; ask the user first. Check that the output contains real data from the site, not just a 200 status: read `report.sample` and `warnings` first.
@@ -106,8 +107,8 @@ reverse-api-engineer run <run_id> --file <client file> --json -- <script args>
 ## 6. Iterate on the same capture
 
 ```bash
-reverse-api-engineer engineer <run_id> -p "add pagination and a typed Job model" --json
-reverse-api-engineer engineer <run_id> --fresh -p "only the search endpoint" --json
+python -I "<skill-dir>/scripts/rae.py" engineer <run_id> -p "add pagination and a typed Job model" --json
+python -I "<skill-dir>/scripts/rae.py" engineer <run_id> --fresh -p "only the search endpoint" --json
 ```
 
 Without `--fresh`, the prompt is layered on top of the original goal and the existing client. With `--fresh`, the client is regenerated from the HAR. `engineer` needs a HAR, so it only works on runs from the `auto` or `agent-browser` providers and from manual mode; on a `chrome-mcp` run it exits `2` with `error_kind: misuse`. For those, or when the capture itself is missing an endpoint, run `agent` again with a more specific goal.

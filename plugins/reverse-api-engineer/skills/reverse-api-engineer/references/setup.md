@@ -2,10 +2,10 @@
 
 ## Requirements
 
-- Python 3.11+ and `uv` (or `pipx` / `pip`).
+- Python 3.11+ and `uv` or `pip`.
 - Node.js 20.19+ with `npx` on `PATH` for agent mode.
 - Headed `chrome-mcp` runs: Chrome 146+ running, with remote debugging enabled at `chrome://inspect/#remote-debugging`.
-- Manual mode only: `uv tool install "reverse-api-engineer[manual]"`, then `playwright install chromium`.
+- Manual mode only: the optional `manual` extra (separate from the bundled base CLI), then `playwright install chromium`.
 
 ## Model access
 
@@ -17,9 +17,9 @@ rae calls a model through the SDK selected in its config:
 | `opencode` | An OpenCode server rae starts or reuses. Defaults to a free model; can route to local models through Ollama |
 | `copilot` | GitHub Copilot credentials (`GITHUB_COPILOT_TOKEN`) |
 | `cursor` | `CURSOR_API_KEY` |
-| `codex` | A Codex sign-in (`codex login` or the Codex app); install with `uv tool install "reverse-api-engineer[codex]"` |
+| `codex` | A Codex sign-in (`codex login` or the Codex app); install with the optional `codex` extra (separate from the bundled base CLI) |
 | `agy` | The Antigravity CLI's own sign-in (`agy login`) |
-| `antigravity` | `GEMINI_API_KEY`; install with `uv tool install "reverse-api-engineer[antigravity]"` |
+| `antigravity` | `GEMINI_API_KEY`; install with the optional `antigravity` extra (separate from the bundled base CLI) |
 
 `agent --dry-run` reports which of these it can see. A missing env var is a warning, not an error, because some SDKs find credentials on their own.
 

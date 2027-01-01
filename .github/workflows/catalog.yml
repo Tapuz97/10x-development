@@ -11,15 +11,34 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    outputs:
+      tested_rae: ${{ steps.rae.outputs.digest }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned lockfile exporter
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r .github/rae-build.txt
       - name: Verify public plugin manifests and creator catalog
         env:
           GH_TOKEN: ${{ github.token }}
         run: python .github/check_catalog.py
+      - name: Prepare upcoming release for the CLI check
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/check_catalog.py --refresh
+      - name: Check Reverse API Engineer from a clean environment
+        id: rae
+        run: |
+          digest=$(jq -er '."reverse-api-engineer".sha256' plugins.lock.json)
+          python .github/check_rae.py
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
   refresh:
     needs: [verify, monitor]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -28,11 +47,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned lockfile exporter
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r .github/rae-build.txt
       - name: Publish verified plugin snapshots and stable REA pointer
         env:
           GH_TOKEN: ${{ github.token }}
+          TESTED_RAE: ${{ needs.verify.outputs.tested_rae }}
         run: |
           python .github/check_catalog.py --refresh
+          test "$(jq -er '."reverse-api-engineer".sha256' plugins.lock.json)" = "$TESTED_RAE"
           git add -f -- plugins plugins.lock.json .claude-plugin/marketplace.json
           VERSION=$(jq -r '.rea.version' plugins.lock.json)
           git diff --cached --quiet && exit 0
