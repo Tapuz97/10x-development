@@ -73,9 +73,9 @@
   },
   "marketplace-automation": {
     "repository": "Tapuz97/marketplace-automation",
-    "commit": "06b404a6122af84cb14c7e717263c541e6ccee72",
-    "version": "1.1.4",
-    "sha256": "98edbea8c810e18f77831749725582265763d17727f5609f18ca7e36f5d6fbe0",
+    "commit": "3abeefaaaa631854bfa258c086d71d6dc74a49d3",
+    "version": "1.1.5",
+    "sha256": "815513287b6dea7fa1b5b8b962d36e78cd1cf31d45956691a6cf08a78661ec52",
     "executables": []
   }
 }
