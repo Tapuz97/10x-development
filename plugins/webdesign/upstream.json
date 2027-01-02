@@ -2,9 +2,9 @@
   "skills": {
     "motionsites-web-builder": {
       "repository": "Motionsites-AI/claude-skill",
-      "commit": "325d8ba22464cd21de405968d17f7bf1e4ab22ac",
+      "commit": "f69871073de1fcb021827d36fa23ad3e018b5327",
       "license": "3623ae8b382a1fb55ac05f178365e52992d5a6c4",
-      "tree": "ae58ca7c02a6c7723fed98ca0bada71f04a3d8c6cb4d4dd200edef8d48489888"
+      "tree": "f2703f69fb42c24eec661ca80b2868023aa9f44e5e41ef65f6e57c9014a0456a"
     },
     "walk-in": {
       "repository": "Motionsites-AI/walk-in-skill",
@@ -27,10 +27,10 @@
   },
   "npm": {
     "shadcn": {
-      "version": "4.24.1",
+      "version": "4.24.2",
       "repository": "shadcn-ui/ui",
       "license": "MIT",
-      "integrity": "sha512-5IRU24q2tnvgbdSq8ETiubSkOUci+HmcnRSWrOa1e1pXeiFdSbYbHNMF6/6/lgJeX6EK5matRuWUSv2LwqIFcA=="
+      "integrity": "sha512-+nhDBz8UD9lXCUipWeQRdztSchktfO/G/VMkGKn2iuf7JJbzwmfVq+U5uJooOWsL8j6aLdNCYUei3QK11M9AWg=="
     },
     "shadcnspace-mcp": {
       "version": "1.3.0",

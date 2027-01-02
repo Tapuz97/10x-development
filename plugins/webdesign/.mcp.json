@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "shadcn@4.24.1",
+        "shadcn@4.24.2",
         "mcp"
       ]
     },

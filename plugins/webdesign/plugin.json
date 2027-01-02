@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "webdesign",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Build responsive sites, choreograph scroll sequences and entrance effects, and refine existing screens with Unslop.",
   "author": {
     "name": "MotionSites and Damir Sokolovsky (Unslop)"

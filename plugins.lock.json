@@ -18,9 +18,9 @@
   },
   "webdesign": {
     "repository": "Tapuz97/webdesign-plugin",
-    "commit": "a9c9d1ff57771701ece8e67cb4641ef7a7c97ef4",
-    "version": "0.3.2",
-    "sha256": "f963b4f89f48828c5867d7ed0421e06822bdfad7583ab1ce9410153dfea77a9b",
+    "commit": "a64047e4ca1f4d17f05d70e1a0eb345b92fcc4b1",
+    "version": "0.3.3",
+    "sha256": "04687a04ac3a9596a00efd70b810911b7c2c08df35e9149cb756a08b4ca0b648",
     "executables": []
   },
   "browser-automation": {
@@ -68,16 +68,16 @@
   },
   "makerworld": {
     "repository": "Tapuz97/makerworld-studio",
-    "commit": "0cae0d5125bc8063fd52f2217c0c9e0d4dfca736",
+    "commit": "d36fefb98879b1002c53bf05ee46983a1ff67da8",
     "version": "0.3.3",
-    "sha256": "d0a95da874e5e99b441cbcdfaea8edd9131b14d16cafcb78706e73d1f7849844",
+    "sha256": "adf1870e9e07eaac7ccc6af7e71001f09f07d00fd16eecd00576c147e2245c7d",
     "executables": []
   },
   "marketplace-automation": {
     "repository": "Tapuz97/marketplace-automation",
-    "commit": "3abeefaaaa631854bfa258c086d71d6dc74a49d3",
-    "version": "1.1.5",
-    "sha256": "815513287b6dea7fa1b5b8b962d36e78cd1cf31d45956691a6cf08a78661ec52",
+    "commit": "b2f6be4a873e29e458530ef7be5e7a53b2c96fb8",
+    "version": "1.1.6",
+    "sha256": "5674dd743e7f94b0562a0ccd0e74220e372c9da75f546fb7017d3369bf55ca98",
     "executables": []
   }
 }
